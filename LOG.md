@@ -235,3 +235,11 @@ Person B's session ran out of usage and handed the Dodge demo over (`talkhere.md
 - The colour mechanism came from `wip-dev-a` (`7a461ab`, `7516b80`, cherry-picked as `980b130`, `487d044`).
 - `app/server.py`: `request_queue_size` 128. With the default of 5 the server refused one of the page's about 30 simultaneous file requests while the laptop was busy with a training run, and the page stayed empty until a reload (seen three times).
 - Tests: `tests/app/test_robot.py` 8 passed; `node --test tests/front` 134 passed. Seen on the page (port 8765): cream dog with brown legs, "tiramisu" readable on its side, round result Hit | Dodged.
+
+## 2026-11-22 — Person A: punch student round v9 (24 x 24 frames, teacher scores reused): measured, not adopted
+
+- Round `v9` (branch `person-a/v9-student`, `results/runs/v9/` there): run v5's dream scenes and dev trace rendered again at `vision.frame_size: 24` with the same seeds; run v5's teacher scores (computed from 12 x 12 windows) reused row for row, so no TabPFN request and no tokens. Scene identity with run v5 proven bit-equal before the labels were used; the views differ only by the augmentation draws at the two sizes.
+- Wall time on this laptop (other jobs running): dream 1,742 s, dev trace 591 s, two students 489 s.
+- Dev calibration (3 of 4 votes, target 0.95): winner `f4_signed_diff_h128` 31 commands, precision 1.000, recall 0.201 (page student `v6p95`: 61, 0.967, 0.410).
+- Real duel rounds, punch from 1.075 m, 45 consecutive round seeds, each student with the gate it would be shown with (page student: threat 0.95 with 4 of 4; v9: frozen thresholds with 3 of 4): at 0.5 m/s the page student dodged 32 of 45 hits and v9 27 of 45; at 0.8 m/s 24 of 43 and 23 of 43. No falls. On the first 15 of those rounds alone both had 13 of 15 at 0.5 m/s, and v9 11 of 14 at 0.8 m/s: the small sample flattered both.
+- The app keeps `v6p95` at 12 x 12. Held-out split `test2`: NOT RUN.
