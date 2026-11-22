@@ -221,3 +221,10 @@ Person B's session ran out of usage and handed the Dodge demo over (`talkhere.md
 - Real duel rounds, the same 15 round seeds, page punch from 1.075 m at 0.5 m/s, hits dodged of 15 and median command lead before contact: 2 of 2 at 0.98: 10, 0.67 s. 2 of 2 at 0.95: 14, 0.74 s. 2 of 2 at 0.90: 15, 0.77 s. 4 of 4 at 0.95: 13, 0.67 s. 4 of 5 at 0.90: 14, 0.72 s. 3 of 3 at 0.90: 14, 0.71 s. At 0.8 m/s: 2 of 2 at 0.98: 9 of 14, 0.42 s; 2 of 2 at 0.90: 13 of 14, 0.53 s; the mixes with more votes: NOT RUN at 0.8 m/s. No falls in any. Fifteen rounds: a direction, not an evaluation.
 - Applied, duel only: `app.duel.dodge` `votes_needed: 4`, `of_last: 4`, new key `threat_threshold: 0.95` (`app/duel.py` `duel_thresholds`). `student.json`, `inference.gate` and the live-camera path are unchanged. Held-out split `test2`: NOT RUN.
 - Tests: `tests/b` and `tests/app` 397 passed, 9 skipped, 1 xfailed; `node --test tests/front` 174 passed. One round on the page (port 8765) after the restart: left lane Hit, right lane Dodged.
+
+## 2026-11-22 — Person A: Person B's new product UI merged into `person-a/go2-env`
+
+- Merged `origin/person-b` at `a835574` (new product UI, landing page, brain events, `app/showcase.py`, website renamed to GoDream). Conflicts in `config.yaml` (`app.duel.dodge`: Person A's block kept whole, Person B's `app.demos` block added after it) and `tests/app/test_duel.py` (both sides' tests kept). `app/duel.py` merged without conflict.
+- The duel keeps Person A's settings: 2 of 3 rounds centre, punch speed starts at 0.5 m/s, 4 of 4 votes at threat bar 0.95 (duel only).
+- Tests on the merged tree: `tests/b` and `tests/app` 421 passed, 9 skipped, 1 xfailed; `node --test tests/front` 133 passed (Person B replaced front tests with the new UI's).
+- The same 15 real duel rounds (page punch from 1.075 m at 0.5 m/s, threat 0.95, 4 of 4) on the merged tree: every round identical to the run before the merge, 13 of 15 hits dodged.
