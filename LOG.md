@@ -248,5 +248,5 @@ Person B's session ran out of usage and handed the Dodge demo over (`talkhere.md
 
 - Asked by Person A while trying a real fist at the camera. `app.infer.votes_needed` / `of_last` (2 of 2) are the live camera's own gate votes (`app/backend.py` `inference`, through `duel_gate_config`); `inference.gate` stays the calibrated 3 of 4, the frozen thresholds are unchanged, and the dodge duel keeps its own gate. Dev replay of student `v6p95` at 2 of 2 with its frozen thresholds: 82 commands, precision 0.951, recall 0.530, 4 false activations.
 - The danger bar's length rises at once with each answer and falls back with a 500 ms time constant (`app/static/js/live.js` `createPeakHold`); its colour, the meter value and the gate use the answers themselves.
-- Tests: `tests/app` passed (see the count in the commit's run); `node --test tests/front` 135 passed. `/api/infer` on port 8765 reports votes 2 of 2 with frozen thresholds. With a real camera: NOT checked by the assistant.
+- Tests: `tests/app` 212 passed, 4 skipped; `node --test tests/front` 135 passed. `tests/b` not rerun (not touched). `/api/infer` on port 8765 reports votes 2 of 2 with frozen thresholds. With a real camera: NOT checked by the assistant.
 - Trial branch `person-a/cam24-student` (not for merge; port 8772): run v9's 24 x 24 student on the live camera path, `vision.frame_size` 24, 2 of 2 votes.
