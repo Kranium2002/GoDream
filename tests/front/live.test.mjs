@@ -161,3 +161,16 @@ test("the rolling window lists its frames oldest first, for the strip the page d
   w.clear();
   assert.deepEqual(w.list(), []);
 });
+
+test("the danger bar rises at once with the answer and falls back slowly", async () => {
+  const { createPeakHold } = await import("../../app/static/js/live.js");
+  const hold = createPeakHold(250);
+  assert.equal(hold.show(0.9, 1000), 0.9); // up at once: never below the student's own answer
+  const dip = hold.show(0.1, 1033); // one quiet answer a frame later: the bar has only started to fall
+  assert.ok(dip > 0.75 && dip < 0.9);
+  assert.ok(Math.abs(hold.show(0.1, 1283) - dip * Math.exp(-1)) < 1e-9); // one release time later: down by 1/e
+  assert.equal(hold.show(0.1, 9000), 0.1); // settled on the answer
+  assert.equal(hold.show(0.95, 9010), 0.95);
+  hold.clear();
+  assert.equal(hold.show(0.2, 9020), 0.2); // a new camera session starts from nothing
+});

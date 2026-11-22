@@ -3,7 +3,7 @@
 // while one request is in flight only the newest window waits. The big event view is drawn from frames already in
 // memory; the answer's command moves the simulated dog on the right (the server applies it). Frames live only in
 // memory and are released on Stop or when the person leaves this mode; nothing is stored.
-import { cameraProblem, changePicture, createFrameWindow, createPace, createRateMeter, createSampler, createSender, toEpochMs } from "./live.js";
+import { cameraProblem, changePicture, createFrameWindow, createPace, createPeakHold, createRateMeter, createSampler, createSender, toEpochMs } from "./live.js";
 import { preprocess, readWindowSettings } from "./vision.js";
 import { plainHonesty, plainState, plainWhy, readout } from "./readout.js";
 import { cropRect } from "./drive.js";
@@ -11,6 +11,7 @@ import { paint } from "./sense-view.js";
 import { $, setText } from "./dom.js";
 
 const RETRY_MS = 3000; // after an unavailable or failed answer, wait this long before offering the next window
+const DANGER_RELEASE_MS = 250; // the danger bar falls back with this time constant; it rises at once
 const SLOW_TOLERANCE = 0.75; // the camera counts as slow below this share of the rate the model expects
 
 export function initLiveView({ api, notes, setLine }) {
@@ -178,10 +179,13 @@ export function initLiveView({ api, notes, setLine }) {
   }
 
   // ---- answers ---------------------------------------------------------------------------------------------------
+  const dangerShown = createPeakHold(DANGER_RELEASE_MS);
   function setDanger(value, threshold) {
     const fill = $("danger-fill");
     const v = typeof value === "number" ? Math.min(1, Math.max(0, value)) : 0;
-    fill.style.transform = `scaleX(${v.toFixed(3)})`;
+    if (typeof value !== "number") dangerShown.clear();
+    // The bar's length is smoothed (up at once, down slowly); its colour and the meter's value stay the answer's own.
+    fill.style.transform = `scaleX(${dangerShown.show(v, performance.now()).toFixed(3)})`;
     fill.dataset.over = String(typeof threshold === "number" && v >= threshold);
     const mark = $("danger-mark");
     mark.hidden = typeof threshold !== "number";

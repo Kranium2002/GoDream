@@ -84,6 +84,22 @@ export function createRateMeter() {
   };
 }
 
+// The danger bar's length: show(value, nowMs) rises at once with the student's answer and falls back with time
+// constant releaseMs, so answers that jump from window to window do not make the bar flicker. It is never below the
+// newest answer. Display only: the gate reads the answers themselves.
+export function createPeakHold(releaseMs) {
+  let shown = 0, at = null;
+  return {
+    show(value, nowMs) {
+      const held = at === null ? 0 : shown * Math.exp(-(nowMs - at) / releaseMs);
+      shown = Math.max(value, held);
+      at = nowMs;
+      return shown;
+    },
+    clear() { shown = 0; at = null; },
+  };
+}
+
 // Values of the last `spanMs`: add(t, value); summary(now) -> {n, p50, p95} (nearest-rank), or null without values.
 export function createRecent(spanMs = 5000) {
   let items = [];
