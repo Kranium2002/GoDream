@@ -11,7 +11,7 @@ import { paint } from "./sense-view.js";
 import { $, setText } from "./dom.js";
 
 const RETRY_MS = 3000; // after an unavailable or failed answer, wait this long before offering the next window
-const DANGER_RELEASE_MS = 250; // the danger bar falls back with this time constant; it rises at once
+const DANGER_RELEASE_MS = 500; // the danger bar falls back with this time constant; it rises at once
 const SLOW_TOLERANCE = 0.75; // the camera counts as slow below this share of the rate the model expects
 
 export function initLiveView({ api, notes, setLine }) {
