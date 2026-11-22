@@ -202,3 +202,7 @@ The duel takes consecutive held-out scenarios of the kinds named in `app.duel.do
 - No default side for centre punches. The gate already pools left and right; what a centre punch lacks is threat confidence in time.
 - The duel votes 2 of 2 while `inference.gate` keeps the calibrated 3 of 4. Dev replay with the frozen thresholds keeps precision at the target (0.951); the live-camera path and Person B's tests keep the calibrated gate.
 - The page's punch speed control starts at 0.5 m/s, inside the band the student was trained on (0.4 to 1.2); the control still covers the whole band. A slower punch gives the student more time between seeing and contact, which is what its dodge needs.
+
+## 2026-11-22 — The app keeps the current punch student; round v8 and the turn correction are not merged
+
+`v8` calibrates better on its own dev trace (recall 0.634 against 0.530 at 2 of 2 votes) but dodges fewer page punches in real duel rounds (16 of 41 against 29 of 45 at 0.5 m/s). The duel is what is shown, so the duel decides. The turn-correction code (`person-a/yaw-trim`) and the run (`person-a/v8-student`) stay on their branches. The gap between dev calibration and the duel is itself a finding: the duel fixes the punch's start distance and speed with the page's controls, while the dev scenes draw them over the whole trained band, so a student chosen on dev is not chosen for the page's punch.
