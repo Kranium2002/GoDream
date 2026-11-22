@@ -20,4 +20,11 @@ What is measured for it, all simulation: dev calibration 61 commands, precision 
 strict collision view 0.836 / 0.423); with 2 of 2 votes on the same dev readouts 82 commands, precision 0.951, recall 0.530;
 15 real duel rounds at 0.5 m/s with 2 of 2 votes: 10 dodges of 15 hits. Held-out split `test2`: NOT RUN.
 
+Changed after that, in the duel only (the student, its frozen thresholds and `inference.gate` are as above): the duel
+now asks for 4 of 4 votes at its own threat bar 0.95 (`app.duel.dodge.votes_needed`, `of_last`, `threat_threshold`),
+so the dog starts its dodge sooner on the page. On the same dev readouts that setting gives 63 commands, precision 0.921
+(5 false activations), recall 0.410, which is below the 0.95 precision target; in the same 15 real duel rounds at
+0.5 m/s it dodged 13 of 15 hits. To show the student exactly as in the table: set `votes_needed: 2`, `of_last: 2` and
+remove `threat_threshold`.
+
 To go back to it: set `app.infer.student_dir: results/runs/presentation_student_a/student` and restart the server.

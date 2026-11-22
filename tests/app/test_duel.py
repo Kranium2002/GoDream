@@ -1,5 +1,6 @@
 """The dodge duel: which punch a round shows, and the plain result word of each lane (app/duel.py)."""
 import copy
+import json
 
 import pytest
 
@@ -101,11 +102,30 @@ def test_the_punch_speed_control_starts_at_the_configured_speed(config):
         _dodge_handles(outside)
 
 
-def test_the_duel_votes_faster_and_leaves_the_calibrated_gate_alone(config):
+def test_the_duel_has_its_own_votes_and_leaves_the_calibrated_gate_alone(config):
     from app.duel import duel_gate_config
     duel = config["app"]["duel"]["dodge"]
-    faster = duel_gate_config(config, duel)["inference"]["gate"]
-    assert (faster["votes_needed"], faster["of_last"]) == (duel["votes_needed"], duel["of_last"]) == (2, 2)
+    own = duel_gate_config(config, duel)["inference"]["gate"]
+    assert (own["votes_needed"], own["of_last"]) == (duel["votes_needed"], duel["of_last"]) == (4, 4)
     assert (config["inference"]["gate"]["votes_needed"], config["inference"]["gate"]["of_last"]) == (3, 4)
     plain = {k: v for k, v in duel.items() if k not in ("votes_needed", "of_last")}
     assert duel_gate_config(config, plain) is config  # no duel votes named: the calibrated gate as it is
+
+
+def test_the_duel_lowers_the_threat_bar_and_leaves_the_frozen_thresholds_alone(config):
+    from app.duel import duel_gate_config, duel_thresholds
+    from learned_judgment.runtime import DodgeRuntime
+    duel = config["app"]["duel"]["dodge"]
+    frozen = {"threat": 0.98, "action": 0.4, "margin": 0.1}
+    assert duel["threat_threshold"] == 0.95
+    assert duel_thresholds({"thresholds": frozen}, duel) == {"threat": 0.95, "action": 0.4, "margin": 0.1}
+    assert frozen["threat"] == 0.98  # the student's own calibration is not changed
+    plain = {k: v for k, v in duel.items() if k != "threat_threshold"}
+    assert duel_thresholds({"thresholds": frozen}, plain) is None  # no duel bar named: the student's frozen thresholds
+    assert duel_thresholds({}, duel) is None  # a student without calibration stays refused by the runtime
+    student_dir = config["app"]["infer"]["student_dir"]  # the student the page shows, loaded as the duel loads it
+    student = json.loads(open(f"{student_dir}/student.json", encoding="utf-8").read())
+    runtime = DodgeRuntime.load(student_dir, duel_gate_config(config, duel), duel_thresholds(student, duel))
+    assert runtime.thresholds == {**student["thresholds"], "threat": 0.95}
+    assert (runtime.settings.votes_needed, runtime.settings.of_last) == (4, 4)
+    assert DodgeRuntime.load(student_dir, config).thresholds == student["thresholds"]  # the live camera path: frozen
