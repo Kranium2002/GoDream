@@ -94,3 +94,9 @@ def test_poses_are_every_bodys_world_pose_from_the_data(world):
     assert pose["t_s"] == 0.2 and len(pose["pos"]) == len(pose["quat"]) == world.model.nbody
     assert np.allclose(pose["pos"], data.xpos) and np.allclose(pose["quat"], data.xquat)
     world.finish_episode()
+
+
+def test_the_trained_label_is_passed_on_only_when_configured(world, described):
+    label = {"text": "tiramisu", "rgba": [0.24, 0.13, 0.07, 1.0], "centre_m": [0.0, 0.099, 0.034], "size_m": [0.2, 0.05]}
+    assert robot.describe(world.model, None, label)["trained_label"] == label
+    assert "trained_label" not in described  # none configured: the answer is as before

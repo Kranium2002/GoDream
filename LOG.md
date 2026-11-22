@@ -228,3 +228,10 @@ Person B's session ran out of usage and handed the Dodge demo over (`talkhere.md
 - The duel keeps Person A's settings: 2 of 3 rounds centre, punch speed starts at 0.5 m/s, 4 of 4 votes at threat bar 0.95 (duel only).
 - Tests on the merged tree: `tests/b` and `tests/app` 421 passed, 9 skipped, 1 xfailed; `node --test tests/front` 133 passed (Person B replaced front tests with the new UI's).
 - The same 15 real duel rounds (page punch from 1.075 m at 0.5 m/s, threat 0.95, 4 of 4) on the merged tree: every round identical to the run before the merge, 13 of 15 hits dodged.
+
+## 2026-11-22 — Person A: the trained dog's look on the page (tiramisu), browser only
+
+- Asked by Person A. The trained ("after") dog of a side-by-side run is drawn cream with coffee and cocoa parts (`robot.trained_material_rgba`) and carries the word "tiramisu" on both sides of its trunk where Unitree's lettering is (`robot.trained_label`: text, colour, place and size in the trunk frame; `/api/robot` passes it on, `viewer/scene.js` `labelQuads` makes one quad per side, `viewer/viewer.js` draws them with the text as a texture). The simulator, its camera frames, the student and the untrained dog are unchanged: go2.xml and its hash stay upstream's.
+- The colour mechanism came from `wip-dev-a` (`7a461ab`, `7516b80`, cherry-picked as `980b130`, `487d044`).
+- `app/server.py`: `request_queue_size` 128. With the default of 5 the server refused one of the page's about 30 simultaneous file requests while the laptop was busy with a training run, and the page stayed empty until a reload (seen three times).
+- Tests: `tests/app/test_robot.py` 8 passed; `node --test tests/front` 134 passed. Seen on the page (port 8765): cream dog with brown legs, "tiramisu" readable on its side, round result Hit | Dodged.

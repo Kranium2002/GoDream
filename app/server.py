@@ -66,6 +66,7 @@ log = logging.getLogger(__name__)
 
 class Server(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"  # on Windows SO_REUSEADDR would let a second server bind the same port
+    request_queue_size = 128  # the page asks for about 30 files at once; with the default 5 a busy laptop refused one and the page stayed empty
 
     def __init__(self, config: dict, port: int):
         self.config, self.sim = config, Simulation(config)

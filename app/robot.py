@@ -31,10 +31,11 @@ def _b64(array: np.ndarray, dtype: str) -> str:
     return base64.b64encode(np.ascontiguousarray(array, dtype=dtype).tobytes()).decode()
 
 
-def describe(model, trained_rgba: dict | None = None) -> dict:
+def describe(model, trained_rgba: dict | None = None, trained_label: dict | None = None) -> dict:
     """GET /api/robot's answer for a compiled MuJoCo model (without version). trained_rgba (config
     robot.trained_material_rgba, material name -> rgba) adds trained_rgba to each geom: the colour the trained dog's view
-    draws it in, its own rgba when its material is not named."""
+    draws it in, its own rgba when its material is not named. trained_label (config robot.trained_label) is passed on
+    as it is: the lettering that view draws on the trunk's sides."""
     trained_rgba = trained_rgba or {}
     robot_root = model.body_rootid[model.body("base_link").id]
     geoms = []
@@ -60,7 +61,10 @@ def describe(model, trained_rgba: dict | None = None) -> dict:
                        "faces": _b64(model.mesh_face[f0:f0 + nf], "<u4")})
     bodies = [{"id": b, "name": mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, b) or "",
                "parent": int(model.body_parentid[b])} for b in range(model.nbody)]
-    return {"bodies": bodies, "geoms": geoms, "meshes": meshes, "up": "z", "units": "m"}
+    out = {"bodies": bodies, "geoms": geoms, "meshes": meshes, "up": "z", "units": "m"}
+    if trained_label:
+        out["trained_label"] = trained_label
+    return out
 
 
 def pose(data, t_s: float) -> dict:

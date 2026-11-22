@@ -43,7 +43,21 @@ export function buildScene(robot) {
   }
   const drawn = new Set(drawables.map((d) => d.body));
   const root = bodies.find((b) => b.id !== 0 && b.parent === 0 && drawn.has(b.id));
-  return { drawables, meshes, floorZ, rootBody: root ? root.id : null, bodyCount: bodies.length };
+  return { drawables, meshes, floorZ, rootBody: root ? root.id : null, bodyCount: bodies.length, label: robot?.trained_label ?? null };
+}
+
+// The trained dog's lettering (/api/robot trained_label: {text, rgba, centre_m [x, |y|, z], size_m [length, height]},
+// in the trunk frame) as two quads, one on each side of the trunk: 12 vertices of (x, y, z, u, v). u runs left to right
+// for a reader facing that side, so the text starts at the head on the left side and at the tail on the right; v = 1 is
+// the top of the letters. null when there is nothing readable to draw.
+export function labelQuads(label) {
+  if (typeof label?.text !== "string" || !label.text || !vec(label.centre_m, 3) || !vec(label.size_m, 2)) return null;
+  const [cx, cy, cz] = label.centre_m, [w, h] = label.size_m, out = [];
+  for (const side of [1, -1]) { // +y is the dog's left
+    const y = side * Math.abs(cy), x0 = cx + (side * w) / 2, x1 = cx - (side * w) / 2, z0 = cz - h / 2, z1 = cz + h / 2;
+    out.push(x0, y, z1, 0, 1, x0, y, z0, 0, 0, x1, y, z0, 1, 0, x0, y, z1, 0, 1, x1, y, z0, 1, 0, x1, y, z1, 1, 1);
+  }
+  return Float32Array.from(out);
 }
 
 // The contract's "scene" event -> drawables in the world frame: [{id, type, size, model, rgba, transparent}].
