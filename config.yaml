@@ -1075,6 +1075,12 @@ app:  # The local viewer server: uv run python -m app.server
     # Development only: {threat, action, margin} passed to the runtime when the student has no frozen thresholds; every
     # answer, the infer capability and the log then say so. Never committed set; null uses frozen thresholds only.
     dev_thresholds: null
+    # The live camera's own gate votes, instead of inference.gate's 3 of 4 (the calibrated setting, unchanged for
+    # everything else). Asked by Person A so the dog reacts sooner to a real fist. Replayed on the saved dev readouts of
+    # student v6p95 with its frozen thresholds: 82 commands, precision 0.951, recall 0.530, 4 false activations (3 of 4:
+    # 61, 0.967, 0.410, 2). Remove both keys to go back to 3 of 4.
+    votes_needed: 2
+    of_last: 2
     # A frame age (receive time minus the browser's captured_ms, both wall clocks) outside 0 to this is clock skew:
     # it is taken as 0 and flagged in the answer, never an error.
     max_frame_age_ms: 2000

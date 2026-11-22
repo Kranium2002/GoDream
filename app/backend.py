@@ -179,16 +179,20 @@ def inference(config: dict):
         missing.append("student.json in the directory config.yaml app.infer.student_dir names")
     if missing:
         return None, None, None, missing
-    dev = config["app"]["infer"].get("dev_thresholds")
+    live = config["app"]["infer"]
+    dev = live.get("dev_thresholds")
+    key = (directory, repr(dev), live.get("votes_needed"), live.get("of_last"))
     with _runtime_lock:
-        if _loaded.get("key") != (directory, repr(dev)):
+        if _loaded.get("key") != key:
+            from app.duel import duel_gate_config  # here, not at the top: app.duel imports this module
+            gated = duel_gate_config(config, live)  # the live camera's own votes (app.infer), when it names them
             try:
                 try:
-                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, config), "frozen"
+                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, gated), "frozen"
                 except RuntimeError:  # Dev B's "no frozen thresholds"
                     if not dev:
                         raise
-                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, config, dev), "development"
+                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, gated, dev), "development"
                     log.warning(DEV_THRESHOLDS)
             except RuntimeError:  # shortcut: retried on every call until fixed
                 return None, None, None, ["gate thresholds frozen in the student's student.json (Dev B calibrates "
@@ -204,7 +208,7 @@ def inference(config: dict):
             student = json.loads((ROOT / directory / "student.json").read_text(encoding="utf-8"))
             calibration, spec = student.get("calibration"), student.get("input") or {}
             gate_passed = calibration.get("gate_passed") if isinstance(calibration, dict) else None
-            _loaded.update(key=(directory, repr(dev)), model=model, thresholds=mode, last_t=-math.inf,
+            _loaded.update(key=key, model=model, thresholds=mode, last_t=-math.inf,
                            window_encoding=spec.get("window_encoding", "raw"), diff_floor=spec.get("diff_floor"),
                            gate_passed=gate_passed if isinstance(gate_passed, bool) else None,
                            window={"frames": published["frames"], "height": model.frame_size, "width": model.frame_size},

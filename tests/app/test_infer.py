@@ -257,3 +257,18 @@ def test_image_window_shows_what_the_loaded_student_reads(config, tmp_path):
     shown = backend.image_window(own)
     assert shown["window_encoding"] == "raw" and shown["diff_floor"] is None and shown["window_encoding_from"] == "student"
     assert backend.image_window(config)["window_encoding"] == config["vision"]["encoding"]  # another config: vision's
+
+
+def test_the_live_camera_votes_as_app_infer_says_and_leaves_the_calibrated_gate_alone(config, tmp_path):
+    live = config["app"]["infer"]
+    assert (live["votes_needed"], live["of_last"]) == (2, 2)
+    assert (config["inference"]["gate"]["votes_needed"], config["inference"]["gate"]["of_last"]) == (3, 4)
+    run, _, window, missing = backend.inference(with_student(config, write_student(tmp_path / "s", config)))
+    still = np.zeros((window["frames"], window["height"], window["width"]), np.float32)
+    out = run(still, 1.0)
+    assert missing == [] and (out["gate"]["votes_needed"], out["gate"]["of_last"]) == (2, 2)
+    plain = with_student(config, write_student(tmp_path / "s", config))  # the same student, no live votes named
+    del plain["app"]["infer"]["votes_needed"], plain["app"]["infer"]["of_last"]
+    run, _, _, missing = backend.inference(plain)
+    out = run(still, 2.0)
+    assert missing == [] and (out["gate"]["votes_needed"], out["gate"]["of_last"]) == (3, 4)  # the calibrated gate
