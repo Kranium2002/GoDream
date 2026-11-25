@@ -250,3 +250,10 @@ Person B's session ran out of usage and handed the Dodge demo over (`talkhere.md
 - The danger bar's length rises at once with each answer and falls back with a 500 ms time constant (`app/static/js/live.js` `createPeakHold`); its colour, the meter value and the gate use the answers themselves.
 - Tests: `tests/app` 212 passed, 4 skipped; `node --test tests/front` 135 passed. `tests/b` not rerun (not touched). `/api/infer` on port 8765 reports votes 2 of 2 with frozen thresholds. With a real camera: NOT checked by the assistant.
 - Trial branch `person-a/cam24-student` (not for merge; port 8772): run v9's 24 x 24 student on the live camera path, `vision.frame_size` 24, 2 of 2 votes.
+
+## 2026-11-25 — Person A: `origin/person-b` (37f95eb) merged into `person-a/go2-env`
+
+- Person B's branch brought the lead's threat cutoff for the whole app (`app.infer.threat_threshold: 0.95`, `app.backend.app_thresholds`, live camera and dodge duel) and a calmer readout ("Watching" until the gate issues a move). It also held the colour feature already pushed there (`55c7b1b`, same content as here).
+- Conflicts in `app/backend.py`, `app/duel.py`, `config.yaml`, `tests/app/test_duel.py`, `LOG.md`. Kept: the lead's cutoff as the one threat setting. Removed as redundant: the duel-only `app.duel.dodge.threat_threshold` and `app.duel.duel_thresholds` (same value, 0.95). Kept: the duel's votes (4 of 4) and the live camera's votes (`app.infer` 2 of 2).
+- What the settings now are together, replayed on the saved dev readouts of student `v6p95`: duel 0.95 with 4 of 4: 63 commands, precision 0.921, 5 false activations (as before the merge); live camera 0.95 with 2 of 2: 106 commands, precision 0.896, recall 0.657, 11 false activations (before the merge it ran 0.98 with 2 of 2: 82, 0.951, 0.530, 4). Both below `inference.gate.precision_target` 0.95.
+- Tests on the merged tree: `tests/b` and `tests/app` 428 passed, 9 skipped, 1 xfailed; `node --test tests/front` 135 passed. Duel rounds on the merged tree: NOT RUN (the duel loads the student with the same cutoff and votes as before the merge; covered by `test_the_duel_runs_the_apps_threat_cutoff_with_its_own_votes`).

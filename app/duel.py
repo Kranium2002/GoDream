@@ -479,15 +479,6 @@ def duel_gate_config(cfg, duel):
     return out
 
 
-def duel_thresholds(student, duel):
-    """The student's frozen thresholds with the duel's own threat bar (config app.duel.dodge threat_threshold), or
-    None when the duel names none or the student has none: the runtime then uses, or refuses, the frozen ones."""
-    frozen = student.get("thresholds")
-    if "threat_threshold" not in duel or frozen is None:
-        return None
-    return {**frozen, "threat": duel["threat_threshold"]}
-
-
 def result_word(measured, issued):
     """A dodge lane's result in a plain word from its measured outcome: a fall first, then a hit; a lane that was not
     hit "Dodged" only if it issued a dodge, else "Not hit" (the punch missed a dog that stood still)."""
@@ -571,8 +562,8 @@ def start_duel(h):
             student_data = _read(student_folder / "student.json") or {}
             try:
                 from learned_judgment.runtime import DodgeRuntime
-                duel = h.server.config["app"]["duel"]["dodge"]
-                runtime = DodgeRuntime.load(student_folder, duel_gate_config(cfg, duel), duel_thresholds(student_data, duel))
+                runtime = DodgeRuntime.load(student_folder, duel_gate_config(cfg, h.server.config["app"]["duel"]["dodge"]),
+                                            backend.app_thresholds(student_folder, h.server.config))
                 from learned_judgment.skills.dodge_vision import _actions
                 actions = _actions(cfg)
                 plan = {"folder": folder, "student_folder": student_folder, "config": cfg, "params": params, "student": student_data,

@@ -1039,13 +1039,10 @@ app:  # The local viewer server: uv run python -m app.server
       centre_rounds: 2  # Of every 3 consecutive rounds this many take centre_kind and the rest the other kinds (0 to 3). Asked by Person A: at least two thirds straight at the dog.
       votes_needed: 4  # The duel's gate asks for this many agreeing outputs ...
       of_last: 4  # ... of the last this many, instead of inference.gate's 3 of 4 (the calibrated setting, unchanged everywhere else).
-      # The duel's own threat bar, instead of the student's frozen threat threshold (0.98 for v6p95, unchanged in
-      # student.json and everywhere else). Asked by Person A so the dog starts its dodge sooner on the page. With 4 of 4
-      # votes, replayed on the saved dev readouts of student v6p95: 63 commands, precision 0.921 (5 false activations),
-      # recall 0.410: BELOW inference.gate.precision_target 0.95, which the frozen calibration meets (3 of 4 at 0.98:
-      # 0.967, 2 false). In 15 real duel rounds at 0.5 m/s: 13 dodges of 15 hits (2 of 2 at 0.98, the setting before:
-      # 10 of 15; dev precision 0.951, 4 false). Remove the key to go back to the frozen threshold.
-      threat_threshold: 0.95
+      # The duel's threat cutoff is the app's: app.infer.threat_threshold (0.95, the lead's choice), not a key of its own.
+      # With 4 of 4 votes at 0.95, replayed on the saved dev readouts of student v6p95: 63 commands, precision 0.921
+      # (5 false activations), recall 0.410: BELOW inference.gate.precision_target 0.95, which the frozen calibration
+      # meets (3 of 4 at 0.98: 0.967, 2 false). In 45 real duel rounds at 0.5 m/s: 32 dodges of 45 hits.
       default_speed_m_s: 0.5  # Where the page's "Punch speed" control starts (it still slides over the whole trained band). Was the band's middle, 0.8: in 15 real duel rounds the trained dog dodged 7 of 14 hits at 0.8 and 10 of 15 at 0.5, with commands a median 0.37 s and 0.63 s before contact.
   # GET /api/demos (app/duel.py, app/showcase.py): each demo's words on the page and which held-out test numbers it
   # shows. Every key is required (the server refuses to start without one). results: fields of the demo run's
@@ -1075,10 +1072,15 @@ app:  # The local viewer server: uv run python -m app.server
     # Development only: {threat, action, margin} passed to the runtime when the student has no frozen thresholds; every
     # answer, the infer capability and the log then say so. Never committed set; null uses frozen thresholds only.
     dev_thresholds: null
+    # Threat cutoff the app runs the dodge student with (live camera and dodge duel), replacing only the threat value of
+    # its frozen thresholds; action and margin stay frozen. null = the frozen cutoff (v6p95: 0.98). Set to 0.95 by the
+    # lead on 2026-11-22 so the dog acts sooner; this is a choice for the demo, not a calibration result.
+    threat_threshold: 0.95
     # The live camera's own gate votes, instead of inference.gate's 3 of 4 (the calibrated setting, unchanged for
     # everything else). Asked by Person A so the dog reacts sooner to a real fist. Replayed on the saved dev readouts of
-    # student v6p95 with its frozen thresholds: 82 commands, precision 0.951, recall 0.530, 4 false activations (3 of 4:
-    # 61, 0.967, 0.410, 2). Remove both keys to go back to 3 of 4.
+    # student v6p95, with the threat cutoff above (0.95): 106 commands, precision 0.896, recall 0.657, 11 false
+    # activations; with the frozen cutoff 0.98: 82, 0.951, 0.530, 4 (3 of 4 at 0.98, the calibration: 61, 0.967, 0.410,
+    # 2). So the two choices together are BELOW inference.gate.precision_target 0.95. Remove both keys for 3 of 4.
     votes_needed: 2
     of_last: 2
     # A frame age (receive time minus the browser's captured_ms, both wall clocks) outside 0 to this is clock skew:

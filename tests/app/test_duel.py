@@ -121,23 +121,16 @@ def test_the_duel_has_its_own_votes_and_leaves_the_calibrated_gate_alone(config)
     assert duel_gate_config(config, plain) is config  # no duel votes named: the calibrated gate as it is
 
 
-def test_the_duel_lowers_the_threat_bar_and_leaves_the_frozen_thresholds_alone(config):
-    from app.duel import duel_gate_config, duel_thresholds
+def test_the_duel_runs_the_apps_threat_cutoff_with_its_own_votes(config):
+    from app.duel import duel_gate_config
     from learned_judgment.runtime import DodgeRuntime
     duel = config["app"]["duel"]["dodge"]
-    frozen = {"threat": 0.98, "action": 0.4, "margin": 0.1}
-    assert duel["threat_threshold"] == 0.95
-    assert duel_thresholds({"thresholds": frozen}, duel) == {"threat": 0.95, "action": 0.4, "margin": 0.1}
-    assert frozen["threat"] == 0.98  # the student's own calibration is not changed
-    plain = {k: v for k, v in duel.items() if k != "threat_threshold"}
-    assert duel_thresholds({"thresholds": frozen}, plain) is None  # no duel bar named: the student's frozen thresholds
-    assert duel_thresholds({}, duel) is None  # a student without calibration stays refused by the runtime
-    student_dir = config["app"]["infer"]["student_dir"]  # the student the page shows, loaded as the duel loads it
-    student = json.loads(open(f"{student_dir}/student.json", encoding="utf-8").read())
-    runtime = DodgeRuntime.load(student_dir, duel_gate_config(config, duel), duel_thresholds(student, duel))
-    assert runtime.thresholds == {**student["thresholds"], "threat": 0.95}
+    student_dir = backend.ROOT / config["app"]["infer"]["student_dir"]  # the student the page shows, loaded as the duel loads it
+    student = json.loads((student_dir / "student.json").read_text(encoding="utf-8"))
+    runtime = DodgeRuntime.load(student_dir, duel_gate_config(config, duel), backend.app_thresholds(student_dir, config))
+    assert runtime.thresholds == {**student["thresholds"], "threat": config["app"]["infer"]["threat_threshold"]}
     assert (runtime.settings.votes_needed, runtime.settings.of_last) == (4, 4)
-    assert DodgeRuntime.load(student_dir, config).thresholds == student["thresholds"]  # the live camera path: frozen
+    assert "threat_threshold" not in duel  # one cutoff for the app (app.infer), none of the duel's own
 
 
 # ---- brain events: the learned lane's own decisions, timed --------------------------------------------------------

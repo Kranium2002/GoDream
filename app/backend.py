@@ -136,6 +136,25 @@ DEV_THRESHOLDS = ("Live inference uses development thresholds from config.yaml a
                   "ones.")
 
 
+def app_thresholds(student_dir, config):
+    """The gate thresholds the app runs a dodge student with, or None to use its frozen ones as they are: the frozen
+    calibration in student.json with the threat cutoff replaced by config.yaml app.infer.threat_threshold when that is
+    set (the lead's choice for the demo, not a calibration result). Used by the live camera and the dodge duel."""
+    cut = config["app"]["infer"].get("threat_threshold")
+    if cut is None:
+        return None
+    cut = float(cut)
+    if not 0.0 < cut <= 1.0:
+        raise ValueError(f"config.yaml app.infer.threat_threshold must lie in (0, 1]; got {cut!r}")
+    try:
+        frozen = json.loads((Path(student_dir) / "student.json").read_text(encoding="utf-8")).get("thresholds")
+    except (OSError, ValueError):
+        return None
+    if not isinstance(frozen, dict) or not frozen:
+        return None
+    return {**frozen, "threat": cut}
+
+
 def thresholds_mode():
     """"frozen" or "development" for the loaded student, None before one is loaded."""
     return _loaded.get("thresholds")
@@ -181,14 +200,15 @@ def inference(config: dict):
         return None, None, None, missing
     live = config["app"]["infer"]
     dev = live.get("dev_thresholds")
-    key = (directory, repr(dev), live.get("votes_needed"), live.get("of_last"))
+    key = (directory, repr(dev), live.get("votes_needed"), live.get("of_last"), repr(live.get("threat_threshold")))
     with _runtime_lock:
         if _loaded.get("key") != key:
             from app.duel import duel_gate_config  # here, not at the top: app.duel imports this module
             gated = duel_gate_config(config, live)  # the live camera's own votes (app.infer), when it names them
             try:
                 try:
-                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, gated), "frozen"
+                    model, mode = runtime.DodgeRuntime.load(ROOT / directory, gated,
+                                                            app_thresholds(ROOT / directory, config)), "frozen"
                 except RuntimeError:  # Dev B's "no frozen thresholds"
                     if not dev:
                         raise
