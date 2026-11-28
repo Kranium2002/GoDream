@@ -1,0 +1,16 @@
+run: split test, 30 scenarios (Counter({'mound': 25, 'flat': 5})) x ['no_op', 'physics_only']
+no_op all: n 30, reached 0 (0.00, Wilson [0.00, 0.11]), crossed 12, falls 0, |offset| at the line 4.105044024439477, time to goal None, max tilt 9.1 deg, slip 5.67 m, final |sideways| 7.12 m
+no_op flat: n 5, reached 0 (0.00, Wilson [0.00, 0.43]), crossed 5, falls 0, |offset| at the line 3.1838478165552404, time to goal None, max tilt 4.0 deg, slip 3.31 m, final |sideways| 3.18 m
+no_op mound: n 25, reached 0 (0.00, Wilson [0.00, 0.13]), crossed 7, falls 0, |offset| at the line 4.76304131578536, time to goal None, max tilt 10.2 deg, slip 6.14 m, final |sideways| 7.91 m
+physics_only all: n 30, reached 23 (0.77, Wilson [0.59, 0.88]), crossed 29, falls 0, |offset| at the line 0.41741199089569747, time to goal 11.74521739130435, max tilt 11.3 deg, slip 5.23 m, final |sideways| 0.41 m
+physics_only flat: n 5, reached 5 (1.00, Wilson [0.57, 1.00]), crossed 5, falls 0, |offset| at the line 0.2401835414545496, time to goal 10.92, max tilt 4.5 deg, slip 2.66 m, final |sideways| 0.24 m
+physics_only mound: n 25, reached 18 (0.72, Wilson [0.52, 0.86]), crossed 24, falls 0, |offset| at the line 0.4543345845292699, time to goal 11.974444444444444, max tilt 12.7 deg, slip 5.75 m, final |sideways| 0.44 m
+by difficulty (steep = rim slope >= 24 deg; passage over = path within half the radius of the centre, around = farther out and came level with the centre, not_past = never came level):
+  no_op        flat   n  5: reached  0, crossed  5, falls 0, mean miss at the line 3.18 m, final |sideways| 3.18 m
+  no_op        gentle n 10: reached  0, crossed  5, falls 0, mean miss at the line 4.89 m, final |sideways| 7.03 m | over 1 (reached 0), around 9 (reached 0), not_past 0 (reached 0)
+  no_op        steep  n 15: reached  0, crossed  2, falls 0, mean miss at the line 4.43 m, final |sideways| 8.50 m | over 0 (reached 0), around 15 (reached 0), not_past 0 (reached 0)
+  physics_only flat   n  5: reached  5, crossed  5, falls 0, mean miss at the line 0.24 m, final |sideways| 0.24 m
+  physics_only gentle n 10: reached  8, crossed 10, falls 0, mean miss at the line 0.44 m, final |sideways| 0.44 m | over 5 (reached 5), around 5 (reached 3), not_past 0 (reached 0)
+  physics_only steep  n 15: reached 10, crossed 14, falls 0, mean miss at the line 0.47 m, final |sideways| 0.45 m | over 1 (reached 1), around 14 (reached 9), not_past 0 (reached 0)
+paired reached (physics_only - no_op): 0.7666666666666667 [0.6, 0.9]
+wall 79.2 s; wrote results\runs\reflex2\test_baselines\run.json and 12 tracks under results\runs\reflex2\test_baselines\tracks

@@ -1,0 +1,1769 @@
+{
+ "skill": "reflex",
+ "student": "D:/BerlinPrior/results/runs/reflex2/round_0/student",
+ "network_sha256": "22a69dba3aa1069ef979287349c694b717c3781c889ea5e16b4433eb241c5a95",
+ "split": "test",
+ "n": 30,
+ "methods": [
+  "snn"
+ ],
+ "seeds": {
+  "runtime_seed": 20261121,
+  "split": "test",
+  "split_code": 3,
+  "scenarios": "np.random.default_rng(np.random.SeedSequence([runtime_seed, split_code])), rng.random(6) per scenario",
+  "attempt_seed": "scenario_id",
+  "world_seed": 0,
+  "world_preset": "default"
+ },
+ "config_digest": "17b175d60261b9b392c28d7f5b7282eeb46448af251af784243f93a535afeaf3",
+ "lesson": {
+  "title": "Feel the slope: over gentle hills, around steep ones, back to the line",
+  "senses": [
+   "tilt",
+   "turn_rates",
+   "heading",
+   "last_command"
+  ],
+  "sense": {
+   "history_s": 0.8,
+   "sample_every_s": 0.1
+  },
+  "decide_every_s": 0.3,
+  "horizon_s": 1.5,
+  "time_limit_s": 22.0,
+  "start": "trotting",
+  "nominal_speed_m_s": 0.6,
+  "steer": {
+   "yaw_rate": [
+    -0.7,
+    0.0,
+    0.7
+   ],
+   "vel_x": [
+    0.4,
+    0.6
+   ]
+  },
+  "goal": {
+   "forward_m": 6.0,
+   "tolerance_m": 0.6,
+   "weights": {
+    "progress": 10.0,
+    "offset": 4.0,
+    "tilt": 0.6,
+    "fall": 60.0,
+    "spread": 2.0
+   }
+  },
+  "practice_world": {
+   "flat_share": 0.2,
+   "radius_m": {
+    "min": 0.8,
+    "max": 1.6
+   },
+   "height_m": {
+    "min": 0.12,
+    "max": 0.42
+   },
+   "centre_ahead_m": {
+    "min": 2.2,
+    "max": 3.4
+   },
+   "centre_side_m": {
+    "min": -0.5,
+    "max": 0.5
+   }
+  }
+ },
+ "action_names": [
+  "yaw+0.00_vx0.60",
+  "yaw+0.00_vx0.40",
+  "yaw+0.70_vx0.60",
+  "yaw+0.70_vx0.40",
+  "yaw-0.70_vx0.60",
+  "yaw-0.70_vx0.40"
+ ],
+ "methods_described": {
+  "no_op": "the nominal command, never steering: what the walking policy does by itself",
+  "physics_only": "the rule of thumb (argmax of the objective of the physics guess); it reads the true position and heading, so it is a reference, not a blind policy",
+  "snn": "the trained spiking student's argmax candidate from the raw sensor window only"
+ },
+ "where": "simulation (MuJoCo Go2World); student inference on this computer's CPU (numpy)",
+ "records": [
+  {
+   "scenario_id": 0,
+   "kind": "flat",
+   "mound": null,
+   "difficulty": "flat",
+   "rim_slope_deg": null,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.6,
+     "end_s": 12.6,
+     "final_forward_m": 6.008848927257042,
+     "final_sideways_m": -1.707136072909096,
+     "offset_at_goal_line_m": 1.707136072909096,
+     "max_tilt_deg": 6.032309896568451,
+     "fall": 0,
+     "foot_slip_m": 3.476114160296425,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 40
+    },
+    "wall_s": 5.817443899984937,
+    "passage": null,
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 18,
+     "yaw-0.70_vx0.60": 17,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 1,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.8037999511329064,
+    "mound_y_m": -0.48871005816551516,
+    "mound_radius_m": 1.1768446985157786,
+    "mound_height_m": 0.22118235563402872
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 21.288594195070523,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 15.02,
+     "end_s": 15.02,
+     "final_forward_m": 6.007675634594145,
+     "final_sideways_m": -1.72122358470643,
+     "offset_at_goal_line_m": 1.72122358470643,
+     "max_tilt_deg": 11.146545824540146,
+     "fall": 0,
+     "foot_slip_m": 6.800909953747905,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 48
+    },
+    "wall_s": 6.562471300014295,
+    "passage": {
+     "how": "over",
+     "closest_to_centre_m": 0.08528663205940097,
+     "closest_over_radius": 0.07247059205599803,
+     "ground_at_closest_m": 0.22006014792485873,
+     "ground_at_closest_over_height": 0.9949263235489416
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 21,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 23
+    }
+   }
+  },
+  {
+   "scenario_id": 2,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.1632531106348947,
+    "mound_y_m": -0.1439669875241304,
+    "mound_radius_m": 1.572542081619243,
+    "mound_height_m": 0.1945650762654955
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 14.106319307837655,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.200000000000001,
+     "end_s": 13.200000000000001,
+     "final_forward_m": 6.003895320830939,
+     "final_sideways_m": -1.8937409421074993,
+     "offset_at_goal_line_m": 1.8937409421074993,
+     "max_tilt_deg": 8.209814847435458,
+     "fall": 0,
+     "foot_slip_m": 4.468979854438018,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 42
+    },
+    "wall_s": 6.252172300009988,
+    "passage": {
+     "how": "over",
+     "closest_to_centre_m": 0.7478597838033297,
+     "closest_over_radius": 0.4755737811691883,
+     "ground_at_closest_m": 0.151077136439981,
+     "ground_at_closest_over_height": 0.7764864041367185
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 3,
+     "yaw+0.70_vx0.60": 17,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 19,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 3,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.2911387138657284,
+    "mound_y_m": -0.4716561508986036,
+    "mound_radius_m": 0.8099866516759917,
+    "mound_height_m": 0.2948110303630076
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 39.99999987507585,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 15.16,
+     "end_s": 15.16,
+     "final_forward_m": 6.0085697455978195,
+     "final_sideways_m": -0.7993323288360941,
+     "offset_at_goal_line_m": 0.7993323288360941,
+     "max_tilt_deg": 12.639795734425103,
+     "fall": 0,
+     "foot_slip_m": 7.311061718444819,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 48
+    },
+    "wall_s": 6.031316100008553,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.8159141038892137,
+     "closest_over_radius": 1.0073179628342728,
+     "ground_at_closest_m": 0.0,
+     "ground_at_closest_over_height": 0.0
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 19,
+     "yaw+0.70_vx0.40": 3,
+     "yaw-0.70_vx0.60": 25
+    }
+   }
+  },
+  {
+   "scenario_id": 4,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3985593609223566,
+    "mound_y_m": 0.2245803333477261,
+    "mound_radius_m": 0.8673336890198842,
+    "mound_height_m": 0.3021722130465725
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 38.415867012647894,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 17.44,
+     "end_s": 17.44,
+     "final_forward_m": 6.004263481743318,
+     "final_sideways_m": -0.01856902621854717,
+     "offset_at_goal_line_m": 0.01856902621854717,
+     "max_tilt_deg": 21.769307393672115,
+     "fall": 0,
+     "foot_slip_m": 9.257387137146804,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 56
+    },
+    "wall_s": 7.020105499977944,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.5746124874050238,
+     "closest_over_radius": 0.6625045177875599,
+     "ground_at_closest_m": 0.17841433632173898,
+     "ground_at_closest_over_height": 0.5904392548968119
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 4,
+     "yaw+0.00_vx0.40": 6,
+     "yaw+0.70_vx0.60": 18,
+     "yaw+0.70_vx0.40": 5,
+     "yaw-0.70_vx0.60": 18,
+     "yaw-0.70_vx0.40": 5
+    }
+   }
+  },
+  {
+   "scenario_id": 5,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.1437480115794987,
+    "mound_y_m": 0.37857175261981213,
+    "mound_radius_m": 0.8444492188030077,
+    "mound_height_m": 0.3073543789936423
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 39.9999998801741,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.540000000000001,
+     "end_s": 12.540000000000001,
+     "final_forward_m": 6.002295640649351,
+     "final_sideways_m": -1.2112574554803137,
+     "offset_at_goal_line_m": 1.2112574554803137,
+     "max_tilt_deg": 7.031646159913285,
+     "fall": 0,
+     "foot_slip_m": 4.285937157320055,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 40
+    },
+    "wall_s": 5.509880800003884,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.9210732224365932,
+     "closest_over_radius": 1.090738438650223,
+     "ground_at_closest_m": 0.0,
+     "ground_at_closest_over_height": 0.0
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 3,
+     "yaw+0.70_vx0.60": 18,
+     "yaw+0.70_vx0.40": 1,
+     "yaw-0.70_vx0.60": 15,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 6,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.8027912339917522,
+    "mound_y_m": -0.24638828661878875,
+    "mound_radius_m": 1.3952160632200474,
+    "mound_height_m": 0.27586282729313893
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 22.36859110023437,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 15.02,
+     "end_s": 15.02,
+     "final_forward_m": 6.008353406268917,
+     "final_sideways_m": 0.14130944120199418,
+     "offset_at_goal_line_m": 0.14130944120199418,
+     "max_tilt_deg": 17.047574370168064,
+     "fall": 0,
+     "foot_slip_m": 8.915889815687342,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 48
+    },
+    "wall_s": 5.56891779997386,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.9911558654566158,
+     "closest_over_radius": 0.7103959677536303,
+     "ground_at_closest_m": 0.13934104454067064,
+     "ground_at_closest_over_height": 0.505109897944326
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 15,
+     "yaw+0.70_vx0.40": 6,
+     "yaw-0.70_vx0.60": 24,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 7,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3107780265729194,
+    "mound_y_m": -0.3344719214420051,
+    "mound_radius_m": 1.01592541215831,
+    "mound_height_m": 0.3697666092602483
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 39.999999900399295,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 16.86,
+     "end_s": 16.86,
+     "final_forward_m": 6.009994938382889,
+     "final_sideways_m": -0.916929417737915,
+     "offset_at_goal_line_m": 0.916929417737915,
+     "max_tilt_deg": 13.58468648426842,
+     "fall": 0,
+     "foot_slip_m": 9.741463436509349,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 54
+    },
+    "wall_s": 5.795414599997457,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.976448863258079,
+     "closest_over_radius": 0.9611422763642029,
+     "ground_at_closest_m": 0.032056794345548534,
+     "ground_at_closest_over_height": 0.08669467048331125
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 4,
+     "yaw+0.70_vx0.60": 20,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 26,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 8,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.5252302248762355,
+    "mound_y_m": -0.15201691850484444,
+    "mound_radius_m": 1.381273012119723,
+    "mound_height_m": 0.414549525789898
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 33.41124590738035,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 14.280000000000001,
+     "end_s": 14.280000000000001,
+     "final_forward_m": 6.00312672114822,
+     "final_sideways_m": 0.24745103064323115,
+     "offset_at_goal_line_m": 0.24745103064323115,
+     "max_tilt_deg": 13.382649564306652,
+     "fall": 0,
+     "foot_slip_m": 6.927082392792408,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 45
+    },
+    "wall_s": 4.927988300012657,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.3314443960908473,
+     "closest_over_radius": 0.9639255848831739,
+     "ground_at_closest_m": 0.03203206261477698,
+     "ground_at_closest_over_height": 0.07726956761979621
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 3,
+     "yaw+0.70_vx0.60": 18,
+     "yaw-0.70_vx0.60": 21,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 9,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.796644289721617,
+    "mound_y_m": -0.26079454022025217,
+    "mound_radius_m": 0.9690581043166839,
+    "mound_height_m": 0.2152286994250132
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 25.04436932427862,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.02,
+     "end_s": 13.02,
+     "final_forward_m": 6.009635130386359,
+     "final_sideways_m": -0.269427136919806,
+     "offset_at_goal_line_m": 0.269427136919806,
+     "max_tilt_deg": 9.386188894247542,
+     "fall": 0,
+     "foot_slip_m": 5.060963839278059,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 41
+    },
+    "wall_s": 4.717191899981117,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.7736512207984584,
+     "closest_over_radius": 0.7983538008218675,
+     "ground_at_closest_m": 0.08053482074613427,
+     "ground_at_closest_over_height": 0.37418253681448754
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.00_vx0.40": 1,
+     "yaw+0.70_vx0.60": 20,
+     "yaw-0.70_vx0.60": 19
+    }
+   }
+  },
+  {
+   "scenario_id": 10,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.2505461159725013,
+    "mound_y_m": 0.22287351545345213,
+    "mound_radius_m": 1.0897465647152518,
+    "mound_height_m": 0.38577324999145124
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 38.988203306263735,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 18.96,
+     "end_s": 18.96,
+     "final_forward_m": 6.00357227782836,
+     "final_sideways_m": 0.33044341961913104,
+     "offset_at_goal_line_m": 0.33044341961913104,
+     "max_tilt_deg": 11.158113823714267,
+     "fall": 0,
+     "foot_slip_m": 11.704379993148672,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 61
+    },
+    "wall_s": 6.698156600003131,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.1243519297321336,
+     "closest_over_radius": 1.0317554247357725,
+     "ground_at_closest_m": 0.0,
+     "ground_at_closest_over_height": 0.0
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 4,
+     "yaw+0.70_vx0.60": 20,
+     "yaw+0.70_vx0.40": 5,
+     "yaw-0.70_vx0.60": 29,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 11,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.400100343387928,
+    "mound_y_m": -0.44849914547037495,
+    "mound_radius_m": 1.0875870452920644,
+    "mound_height_m": 0.3482870049875711
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 35.51411013549587,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.36,
+     "end_s": 12.36,
+     "final_forward_m": 6.004435160990134,
+     "final_sideways_m": 0.11110500462296691,
+     "offset_at_goal_line_m": 0.11110500462296691,
+     "max_tilt_deg": 13.519348353334836,
+     "fall": 0,
+     "foot_slip_m": 6.0688475661157915,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 39
+    },
+    "wall_s": 4.774749899981543,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.0180628193606502,
+     "closest_over_radius": 0.9360747939832771,
+     "ground_at_closest_m": 0.04729714185779055,
+     "ground_at_closest_over_height": 0.1357993298069745
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 13,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 20,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 12,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.666914675541908,
+    "mound_y_m": 0.13046449351013012,
+    "mound_radius_m": 1.1662651723456416,
+    "mound_height_m": 0.3649803443167893
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 34.754812182564514,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 15.68,
+     "end_s": 15.68,
+     "final_forward_m": 6.002305179742837,
+     "final_sideways_m": -1.456685063043124,
+     "offset_at_goal_line_m": 1.456685063043124,
+     "max_tilt_deg": 18.036892771259314,
+     "fall": 0,
+     "foot_slip_m": 8.684067378716545,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 50
+    },
+    "wall_s": 5.525255999993533,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.8680239548971205,
+     "closest_over_radius": 0.744276666644614,
+     "ground_at_closest_m": 0.17170531011467371,
+     "ground_at_closest_over_height": 0.4704508414996725
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 3,
+     "yaw+0.70_vx0.60": 22,
+     "yaw+0.70_vx0.40": 4,
+     "yaw-0.70_vx0.60": 19,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 13,
+   "kind": "flat",
+   "mound": null,
+   "difficulty": "flat",
+   "rim_slope_deg": null,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.38,
+     "end_s": 12.38,
+     "final_forward_m": 6.0014082698446165,
+     "final_sideways_m": -1.595750905891133,
+     "offset_at_goal_line_m": 1.595750905891133,
+     "max_tilt_deg": 6.544353326980039,
+     "fall": 0,
+     "foot_slip_m": 3.606126335379034,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 39
+    },
+    "wall_s": 4.899234100012109,
+    "passage": null,
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 16,
+     "yaw-0.70_vx0.60": 20,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 14,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.4300748459982286,
+    "mound_y_m": 0.35476956665463943,
+    "mound_radius_m": 1.362005816236188,
+    "mound_height_m": 0.13531415726940715
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 11.347341138505191,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.08,
+     "end_s": 12.08,
+     "final_forward_m": 6.006088048817258,
+     "final_sideways_m": -0.4521832286962518,
+     "offset_at_goal_line_m": 0.4521832286962518,
+     "max_tilt_deg": 8.753438978065537,
+     "fall": 0,
+     "foot_slip_m": 3.9473044347582444,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 38
+    },
+    "wall_s": 4.570806999981869,
+    "passage": {
+     "how": "over",
+     "closest_to_centre_m": 0.2741243692178749,
+     "closest_over_radius": 0.20126519721876024,
+     "ground_at_closest_m": 0.12988433788127818,
+     "ground_at_closest_over_height": 0.9598724959922831
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 16,
+     "yaw+0.70_vx0.40": 1,
+     "yaw-0.70_vx0.60": 17,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 15,
+   "kind": "flat",
+   "mound": null,
+   "difficulty": "flat",
+   "rim_slope_deg": null,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.38,
+     "end_s": 12.38,
+     "final_forward_m": 6.0014082698446165,
+     "final_sideways_m": -1.595750905891133,
+     "offset_at_goal_line_m": 1.595750905891133,
+     "max_tilt_deg": 6.544353326980039,
+     "fall": 0,
+     "foot_slip_m": 3.606126335379034,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 39
+    },
+    "wall_s": 4.889722199994139,
+    "passage": null,
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 16,
+     "yaw-0.70_vx0.60": 20,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 16,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.008280553564628,
+    "mound_y_m": -0.495401944144764,
+    "mound_radius_m": 0.9313881338674469,
+    "mound_height_m": 0.21099869691785644
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 25.528916581013355,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.280000000000001,
+     "end_s": 13.280000000000001,
+     "final_forward_m": 6.009048193265505,
+     "final_sideways_m": -1.8201954594558811,
+     "offset_at_goal_line_m": 1.8201954594558811,
+     "max_tilt_deg": 10.993870045673523,
+     "fall": 0,
+     "foot_slip_m": 5.993023248544338,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 42
+    },
+    "wall_s": 5.144236899999669,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.47431665406670304,
+     "closest_over_radius": 0.5092577807462241,
+     "ground_at_closest_m": 0.15830647275605836,
+     "ground_at_closest_over_height": 0.7502722768837212
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 3,
+     "yaw+0.00_vx0.40": 2,
+     "yaw+0.70_vx0.60": 19,
+     "yaw-0.70_vx0.60": 15,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 17,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.3465355712578533,
+    "mound_y_m": 0.22020659462549186,
+    "mound_radius_m": 0.8945300003736414,
+    "mound_height_m": 0.32180315117561953
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 39.57193403587045,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.98,
+     "end_s": 12.98,
+     "final_forward_m": 6.010232982721545,
+     "final_sideways_m": -1.7959332035634672,
+     "offset_at_goal_line_m": 1.7959332035634672,
+     "max_tilt_deg": 11.72566801582609,
+     "fall": 0,
+     "foot_slip_m": 4.554121230310639,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 41
+    },
+    "wall_s": 4.858506999997189,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.95881242645371,
+     "closest_over_radius": 1.0718616771413123,
+     "ground_at_closest_m": 0.0,
+     "ground_at_closest_over_height": 0.0
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 20,
+     "yaw+0.70_vx0.40": 1,
+     "yaw-0.70_vx0.60": 17,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 18,
+   "kind": "flat",
+   "mound": null,
+   "difficulty": "flat",
+   "rim_slope_deg": null,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.6,
+     "end_s": 12.6,
+     "final_forward_m": 6.008848927257042,
+     "final_sideways_m": -1.707136072909096,
+     "offset_at_goal_line_m": 1.707136072909096,
+     "max_tilt_deg": 6.032309896568451,
+     "fall": 0,
+     "foot_slip_m": 3.476114160296425,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 40
+    },
+    "wall_s": 5.058200100000249,
+    "passage": null,
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 18,
+     "yaw-0.70_vx0.60": 17,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 19,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.305706789567048,
+    "mound_y_m": -0.4088414633917111,
+    "mound_radius_m": 1.2049005967829605,
+    "mound_height_m": 0.24522672422199113
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 23.00793846507382,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.84,
+     "end_s": 12.84,
+     "final_forward_m": 6.003450707807475,
+     "final_sideways_m": -0.8074079775429381,
+     "offset_at_goal_line_m": 0.8074079775429381,
+     "max_tilt_deg": 12.99226654001918,
+     "fall": 0,
+     "foot_slip_m": 5.978767541730011,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 41
+    },
+    "wall_s": 4.688395800010767,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.8864309989579986,
+     "closest_over_radius": 0.7356880736259375,
+     "ground_at_closest_m": 0.11503070756962908,
+     "ground_at_closest_over_height": 0.46907900407093356
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 16,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 18,
+     "yaw-0.70_vx0.40": 4
+    }
+   }
+  },
+  {
+   "scenario_id": 20,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.893320141483763,
+    "mound_y_m": -0.039047611275052185,
+    "mound_radius_m": 1.5042474392801692,
+    "mound_height_m": 0.27437959179695104
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 20.674582512892858,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 16.88,
+     "end_s": 16.88,
+     "final_forward_m": 6.009359726663128,
+     "final_sideways_m": 0.6598147090718616,
+     "offset_at_goal_line_m": 0.6598147090718616,
+     "max_tilt_deg": 14.716384021144986,
+     "fall": 0,
+     "foot_slip_m": 10.994409293539698,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 54
+    },
+    "wall_s": 6.024932800006354,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.9363653770997448,
+     "closest_over_radius": 0.6224809513704911,
+     "ground_at_closest_m": 0.1702122778729218,
+     "ground_at_closest_over_height": 0.6203532732087593
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 18,
+     "yaw+0.70_vx0.40": 7,
+     "yaw-0.70_vx0.60": 23,
+     "yaw-0.70_vx0.40": 5
+    }
+   }
+  },
+  {
+   "scenario_id": 21,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.4869729899838227,
+    "mound_y_m": -0.0883958592047257,
+    "mound_radius_m": 1.4919186101574602,
+    "mound_height_m": 0.27307650353722634
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 20.74487546702085,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.14,
+     "end_s": 13.14,
+     "final_forward_m": 6.007081585250713,
+     "final_sideways_m": 0.4097234368369038,
+     "offset_at_goal_line_m": 0.4097234368369038,
+     "max_tilt_deg": 13.980822192980808,
+     "fall": 0,
+     "foot_slip_m": 7.339673073362443,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 42
+    },
+    "wall_s": 5.189942199998768,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.0699077164446953,
+     "closest_over_radius": 0.7171354450305939,
+     "ground_at_closest_m": 0.13492470598285022,
+     "ground_at_closest_over_height": 0.4940912317066379
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 13,
+     "yaw+0.70_vx0.40": 5,
+     "yaw-0.70_vx0.60": 20,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 22,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.1256701946526873,
+    "mound_y_m": -0.18646417553876216,
+    "mound_radius_m": 1.577181735981095,
+    "mound_height_m": 0.32313822261974623
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 23.157420311490295,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 16.04,
+     "end_s": 16.04,
+     "final_forward_m": 6.007636784128672,
+     "final_sideways_m": -2.142786846855033,
+     "offset_at_goal_line_m": 2.142786846855033,
+     "max_tilt_deg": 18.07091476764263,
+     "fall": 0,
+     "foot_slip_m": 9.155598105834509,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 51
+    },
+    "wall_s": 6.223966199991992,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.2240307651080515,
+     "closest_over_radius": 0.7760873317155402,
+     "ground_at_closest_m": 0.13178420354274767,
+     "ground_at_closest_over_height": 0.4078261075843853
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.00_vx0.40": 1,
+     "yaw+0.70_vx0.60": 22,
+     "yaw+0.70_vx0.40": 1,
+     "yaw-0.70_vx0.60": 21,
+     "yaw-0.70_vx0.40": 4
+    }
+   }
+  },
+  {
+   "scenario_id": 23,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.4391292679228633,
+    "mound_y_m": -0.2224705214529712,
+    "mound_radius_m": 1.312526648578706,
+    "mound_height_m": 0.3065758275119478
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 26.294506272493802,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 1,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.6,
+     "end_s": 13.6,
+     "final_forward_m": 6.000672384370894,
+     "final_sideways_m": -0.38933310666214993,
+     "offset_at_goal_line_m": 0.38933310666214993,
+     "max_tilt_deg": 16.1350135951461,
+     "fall": 0,
+     "foot_slip_m": 6.9280018335790325,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 43
+    },
+    "wall_s": 4.906493699993007,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.0044396221308511,
+     "closest_over_radius": 0.7652717933144652,
+     "ground_at_closest_m": 0.13112663031180194,
+     "ground_at_closest_over_height": 0.42771353298130366
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 13,
+     "yaw+0.70_vx0.40": 3,
+     "yaw-0.70_vx0.60": 22,
+     "yaw-0.70_vx0.40": 4
+    }
+   }
+  },
+  {
+   "scenario_id": 24,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.6290886836575287,
+    "mound_y_m": -0.043618569855481404,
+    "mound_radius_m": 1.1422993630064329,
+    "mound_height_m": 0.18204346934935034
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 18.10968860163671,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.68,
+     "end_s": 12.68,
+     "final_forward_m": 6.000466115149072,
+     "final_sideways_m": -0.8773941383070247,
+     "offset_at_goal_line_m": 0.8773941383070247,
+     "max_tilt_deg": 11.16020306750403,
+     "fall": 0,
+     "foot_slip_m": 4.388256223873576,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 40
+    },
+    "wall_s": 4.661786499986192,
+    "passage": {
+     "how": "over",
+     "closest_to_centre_m": 0.08762445336767016,
+     "closest_over_radius": 0.07670883500893338,
+     "ground_at_closest_m": 0.18099866401771258,
+     "ground_at_closest_over_height": 0.9942606821581019
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 18,
+     "yaw-0.70_vx0.60": 19,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 25,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.2196617942277492,
+    "mound_y_m": 0.20398939451989184,
+    "mound_radius_m": 0.9392741715957236,
+    "mound_height_m": 0.23842890618941032
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 28.48666559339824,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 16.64,
+     "end_s": 16.64,
+     "final_forward_m": 6.0023714792036555,
+     "final_sideways_m": -0.8783705970992288,
+     "offset_at_goal_line_m": 0.8783705970992288,
+     "max_tilt_deg": 17.245605434669972,
+     "fall": 0,
+     "foot_slip_m": 9.722107140912678,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 53
+    },
+    "wall_s": 6.008755099988775,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.5766046618621405,
+     "closest_over_radius": 0.613883229518121,
+     "ground_at_closest_m": 0.1521245329343468,
+     "ground_at_closest_over_height": 0.638028900797362
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 18,
+     "yaw+0.70_vx0.40": 5,
+     "yaw-0.70_vx0.60": 23,
+     "yaw-0.70_vx0.40": 5
+    }
+   }
+  },
+  {
+   "scenario_id": 26,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.229468548335711,
+    "mound_y_m": -0.16317657387275597,
+    "mound_radius_m": 1.217732515426728,
+    "mound_height_m": 0.38779616499609376
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 35.3289423517854,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 15.48,
+     "end_s": 15.48,
+     "final_forward_m": 6.0037723595640315,
+     "final_sideways_m": -1.405010894834454,
+     "offset_at_goal_line_m": 1.405010894834454,
+     "max_tilt_deg": 16.860392717702517,
+     "fall": 0,
+     "foot_slip_m": 7.267182812971626,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 49
+    },
+    "wall_s": 5.527987600013148,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 1.0782765939503574,
+     "closest_over_radius": 0.8854790196453765,
+     "ground_at_closest_m": 0.09078733414270501,
+     "ground_at_closest_over_height": 0.23411096430935438
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 4,
+     "yaw+0.00_vx0.40": 1,
+     "yaw+0.70_vx0.60": 19,
+     "yaw+0.70_vx0.40": 2,
+     "yaw-0.70_vx0.60": 21,
+     "yaw-0.70_vx0.40": 2
+    }
+   }
+  },
+  {
+   "scenario_id": 27,
+   "kind": "flat",
+   "mound": null,
+   "difficulty": "flat",
+   "rim_slope_deg": null,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 12.6,
+     "end_s": 12.6,
+     "final_forward_m": 6.008848927257042,
+     "final_sideways_m": -1.707136072909096,
+     "offset_at_goal_line_m": 1.707136072909096,
+     "max_tilt_deg": 6.032309896568451,
+     "fall": 0,
+     "foot_slip_m": 3.476114160296425,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 40
+    },
+    "wall_s": 4.480510199995479,
+    "passage": null,
+    "action_counts": {
+     "yaw+0.00_vx0.60": 2,
+     "yaw+0.70_vx0.60": 18,
+     "yaw-0.70_vx0.60": 17,
+     "yaw-0.70_vx0.40": 3
+    }
+   }
+  },
+  {
+   "scenario_id": 28,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.388099071044518,
+    "mound_y_m": -0.3198198626148304,
+    "mound_radius_m": 1.1844950844938564,
+    "mound_height_m": 0.2568774352273537
+   },
+   "difficulty": "steep",
+   "rim_slope_deg": 24.47212906625278,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.94,
+     "end_s": 13.94,
+     "final_forward_m": 6.003294860907916,
+     "final_sideways_m": -0.6473896976923704,
+     "offset_at_goal_line_m": 0.6473896976923704,
+     "max_tilt_deg": 15.286154080802675,
+     "fall": 0,
+     "foot_slip_m": 7.342279317266106,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 44
+    },
+    "wall_s": 4.6963442999986,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.8478358679830202,
+     "closest_over_radius": 0.7157782915961249,
+     "ground_at_closest_m": 0.12828952402208316,
+     "ground_at_closest_over_height": 0.4994192032030309
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.70_vx0.60": 16,
+     "yaw+0.70_vx0.40": 3,
+     "yaw-0.70_vx0.60": 23,
+     "yaw-0.70_vx0.40": 1
+    }
+   }
+  },
+  {
+   "scenario_id": 29,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.0296159056222036,
+    "mound_y_m": -0.14420454669285165,
+    "mound_radius_m": 0.92194737616179,
+    "mound_height_m": 0.18842642927190914
+   },
+   "difficulty": "gentle",
+   "rim_slope_deg": 23.101922454604278,
+   "snn": {
+    "outcome": {
+     "end_reason": "goal",
+     "reached": 0,
+     "crossed_goal_line": 1,
+     "time_to_goal_s": 13.38,
+     "end_s": 13.38,
+     "final_forward_m": 6.004468993835937,
+     "final_sideways_m": -1.292619684965283,
+     "offset_at_goal_line_m": 1.292619684965283,
+     "max_tilt_deg": 10.752408238273485,
+     "fall": 0,
+     "foot_slip_m": 4.918540073092399,
+     "foot_slip_note": "over the whole stepped episode",
+     "n_decisions": 42
+    },
+    "wall_s": 4.493160599988187,
+    "passage": {
+     "how": "around",
+     "closest_to_centre_m": 0.6180437978477924,
+     "closest_over_radius": 0.6703677604906308,
+     "ground_at_closest_m": 0.10568741157996664,
+     "ground_at_closest_over_height": 0.5608948383108943
+    },
+    "action_counts": {
+     "yaw+0.00_vx0.60": 1,
+     "yaw+0.00_vx0.40": 2,
+     "yaw+0.70_vx0.60": 17,
+     "yaw-0.70_vx0.60": 22
+    }
+   }
+  }
+ ],
+ "summary": {
+  "snn": {
+   "all": {
+    "n": 30,
+    "reached": 9,
+    "reached_rate": 0.3,
+    "reached_ci": [
+     0.16664748268243804,
+     0.4787578745871496
+    ],
+    "falls": 0,
+    "crossed_goal_line": 30,
+    "mean_offset_at_goal_line_m": 1.0336182287743152,
+    "mean_time_to_goal_s": 14.433333333333334,
+    "mean_max_tilt_deg": 12.22571140868007,
+    "mean_foot_slip_m": 6.513227657492281,
+    "mean_final_abs_sideways_m": 1.0336182287743152
+   },
+   "flat": {
+    "n": 5,
+    "reached": 0,
+    "reached_rate": 0.0,
+    "reached_ci": [
+     2.7755575615628914e-17,
+     0.43448246478317465
+    ],
+    "falls": 0,
+    "crossed_goal_line": 5,
+    "mean_offset_at_goal_line_m": 1.662582006101911,
+    "mean_time_to_goal_s": null,
+    "mean_max_tilt_deg": 6.237127268733086,
+    "mean_foot_slip_m": 3.5281190303294685,
+    "mean_final_abs_sideways_m": 1.662582006101911
+   },
+   "mound": {
+    "n": 25,
+    "reached": 9,
+    "reached_rate": 0.36,
+    "reached_ci": [
+     0.20247880774458224,
+     0.5548150225183514
+    ],
+    "falls": 0,
+    "crossed_goal_line": 25,
+    "mean_offset_at_goal_line_m": 0.9078254733087959,
+    "mean_time_to_goal_s": 14.433333333333334,
+    "mean_max_tilt_deg": 13.42342823666947,
+    "mean_foot_slip_m": 7.110249382924843,
+    "mean_final_abs_sideways_m": 0.9078254733087959
+   }
+  }
+ },
+ "by_difficulty": {
+  "snn": {
+   "flat": {
+    "n": 5,
+    "reached": 0,
+    "reached_rate": 0.0,
+    "reached_ci": [
+     2.7755575615628914e-17,
+     0.43448246478317465
+    ],
+    "falls": 0,
+    "crossed_goal_line": 5,
+    "mean_offset_at_goal_line_m": 1.662582006101911,
+    "mean_time_to_goal_s": null,
+    "mean_max_tilt_deg": 6.237127268733086,
+    "mean_foot_slip_m": 3.5281190303294685,
+    "mean_final_abs_sideways_m": 1.662582006101911
+   },
+   "gentle": {
+    "n": 10,
+    "reached": 3,
+    "reached_rate": 0.3,
+    "reached_ci": [
+     0.10779126740630102,
+     0.6032218525388546
+    ],
+    "falls": 0,
+    "crossed_goal_line": 10,
+    "mean_offset_at_goal_line_m": 1.039820399029122,
+    "mean_time_to_goal_s": 13.413333333333334,
+    "mean_max_tilt_deg": 12.683037284777432,
+    "mean_foot_slip_m": 6.690832837006414,
+    "mean_final_abs_sideways_m": 1.039820399029122,
+    "passage": {
+     "over": 4,
+     "around": 6,
+     "not_past": 0
+    },
+    "reached_by_passage": {
+     "over": 1,
+     "around": 2,
+     "not_past": 0
+    }
+   },
+   "steep": {
+    "n": 15,
+    "reached": 6,
+    "reached_rate": 0.4,
+    "reached_ci": [
+     0.19824496141341585,
+     0.6425316987937539
+    ],
+    "falls": 0,
+    "crossed_goal_line": 15,
+    "mean_offset_at_goal_line_m": 0.819828856161912,
+    "mean_time_to_goal_s": 14.943333333333333,
+    "mean_max_tilt_deg": 13.917022204597496,
+    "mean_foot_slip_m": 7.389860413537128,
+    "mean_final_abs_sideways_m": 0.819828856161912,
+    "passage": {
+     "over": 0,
+     "around": 15,
+     "not_past": 0
+    },
+    "reached_by_passage": {
+     "over": 0,
+     "around": 6,
+     "not_past": 0
+    }
+   }
+  }
+ },
+ "difficulty_rule": {
+  "steep_from_deg": 24.0,
+  "key": "skills.reflex.report.steep_from_deg",
+  "counts": {
+   "flat": 5,
+   "gentle": 10,
+   "steep": 15
+  },
+  "passage": "over: the path came within half the mound radius of its centre; around: it stayed farther out and came level with the centre; not_past: farther out and never level with the centre (scorer truth, the start frame)"
+ },
+ "paired_reached": [],
+ "tracks": [
+  {
+   "file": "snn_s0.npz",
+   "method": "snn",
+   "scenario_id": 0,
+   "kind": "flat",
+   "mound_world": null,
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.6,
+    "end_s": 12.6,
+    "final_forward_m": 6.008848927257042,
+    "final_sideways_m": -1.707136072909096,
+    "offset_at_goal_line_m": 1.707136072909096,
+    "max_tilt_deg": 6.032309896568451,
+    "fall": 0,
+    "foot_slip_m": 3.476114160296425,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 40
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  },
+  {
+   "file": "snn_s1.npz",
+   "method": "snn",
+   "scenario_id": 1,
+   "kind": "mound",
+   "mound_world": {
+    "mound_x_m": 2.8037999511329064,
+    "mound_y_m": -0.48871005816551516,
+    "mound_radius_m": 1.1768446985157786,
+    "mound_height_m": 0.22118235563402872,
+    "centre_xy_m": [
+     3.8016752021856477,
+     0.2168872411743042
+    ],
+    "sphere_radius_m": 3.241409276879746,
+    "sphere_centre_z_m": -3.020226921245717,
+    "rim_slope_deg": 21.288594195070523,
+    "rgba": [
+     0.45,
+     0.55,
+     0.35,
+     1.0
+    ]
+   },
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 15.02,
+    "end_s": 15.02,
+    "final_forward_m": 6.007675634594145,
+    "final_sideways_m": -1.72122358470643,
+    "offset_at_goal_line_m": 1.72122358470643,
+    "max_tilt_deg": 11.146545824540146,
+    "fall": 0,
+    "foot_slip_m": 6.800909953747905,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 48
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  },
+  {
+   "file": "snn_s2.npz",
+   "method": "snn",
+   "scenario_id": 2,
+   "kind": "mound",
+   "mound_world": {
+    "mound_x_m": 3.1632531106348947,
+    "mound_y_m": -0.1439669875241304,
+    "mound_radius_m": 1.572542081619243,
+    "mound_height_m": 0.1945650762654955,
+    "centre_xy_m": [
+     4.085922583584816,
+     0.6258588597481705
+    ],
+    "sphere_radius_m": 6.45219639504965,
+    "sphere_centre_z_m": -6.257631318784155,
+    "rim_slope_deg": 14.106319307837655,
+    "rgba": [
+     0.45,
+     0.55,
+     0.35,
+     1.0
+    ]
+   },
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 13.200000000000001,
+    "end_s": 13.200000000000001,
+    "final_forward_m": 6.003895320830939,
+    "final_sideways_m": -1.8937409421074993,
+    "offset_at_goal_line_m": 1.8937409421074993,
+    "max_tilt_deg": 8.209814847435458,
+    "fall": 0,
+    "foot_slip_m": 4.468979854438018,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 42
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  },
+  {
+   "file": "snn_s3.npz",
+   "method": "snn",
+   "scenario_id": 3,
+   "kind": "mound",
+   "mound_world": {
+    "mound_x_m": 2.2911387138657284,
+    "mound_y_m": -0.4716561508986036,
+    "mound_radius_m": 0.8099866516759917,
+    "mound_height_m": 0.2948110303630076,
+    "centre_xy_m": [
+     3.2957517935896723,
+     0.1323066016401171
+    ],
+    "sphere_radius_m": 1.2601155367255417,
+    "sphere_centre_z_m": -0.9653045063625341,
+    "rim_slope_deg": 39.99999987507585,
+    "rgba": [
+     0.45,
+     0.55,
+     0.35,
+     1.0
+    ]
+   },
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 15.16,
+    "end_s": 15.16,
+    "final_forward_m": 6.0085697455978195,
+    "final_sideways_m": -0.7993323288360941,
+    "offset_at_goal_line_m": 0.7993323288360941,
+    "max_tilt_deg": 12.639795734425103,
+    "fall": 0,
+    "foot_slip_m": 7.311061718444819,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 48
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  },
+  {
+   "file": "snn_s4.npz",
+   "method": "snn",
+   "scenario_id": 4,
+   "kind": "mound",
+   "mound_world": {
+    "mound_x_m": 2.3985593609223566,
+    "mound_y_m": 0.2245803333477261,
+    "mound_radius_m": 0.8673336890198842,
+    "mound_height_m": 0.3021722130465725,
+    "centre_xy_m": [
+     3.2634830359410856,
+     0.8360417540160455
+    ],
+    "sphere_radius_m": 1.3958526595499496,
+    "sphere_centre_z_m": -1.0936804465033771,
+    "rim_slope_deg": 38.415867012647894,
+    "rgba": [
+     0.45,
+     0.55,
+     0.35,
+     1.0
+    ]
+   },
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 17.44,
+    "end_s": 17.44,
+    "final_forward_m": 6.004263481743318,
+    "final_sideways_m": -0.01856902621854717,
+    "offset_at_goal_line_m": 0.01856902621854717,
+    "max_tilt_deg": 21.769307393672115,
+    "fall": 0,
+    "foot_slip_m": 9.257387137146804,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 56
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  },
+  {
+   "file": "snn_s5.npz",
+   "method": "snn",
+   "scenario_id": 5,
+   "kind": "mound",
+   "mound_world": {
+    "mound_x_m": 3.1437480115794987,
+    "mound_y_m": 0.37857175261981213,
+    "mound_radius_m": 0.8444492188030077,
+    "mound_height_m": 0.3073543789936423,
+    "centre_xy_m": [
+     3.96355200413662,
+     1.1342412208956558
+    ],
+    "sphere_radius_m": 1.3137297735398168,
+    "sphere_centre_z_m": -1.0063753945461744,
+    "rim_slope_deg": 39.9999998801741,
+    "rgba": [
+     0.45,
+     0.55,
+     0.35,
+     1.0
+    ]
+   },
+   "start": {
+    "base_pos_m": [
+     0.9565888821041442,
+     0.1419504797676363,
+     0.31966626362341
+    ],
+    "yaw_rad": 0.19890198406836604
+   },
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.540000000000001,
+    "end_s": 12.540000000000001,
+    "final_forward_m": 6.002295640649351,
+    "final_sideways_m": -1.2112574554803137,
+    "offset_at_goal_line_m": 1.2112574554803137,
+    "max_tilt_deg": 7.031646159913285,
+    "fall": 0,
+    "foot_slip_m": 4.285937157320055,
+    "foot_slip_note": "over the whole stepped episode",
+    "n_decisions": 40
+   },
+   "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+  }
+ ],
+ "wall_s": 32.08007860000362,
+ "episode_wall_s": {
+  "snn": 5.3841349099966465
+ }
+}

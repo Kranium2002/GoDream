@@ -1,7 +1,7 @@
 [project]
 name = "learned-judgment"
 version = "0.1.0"
-description = "Hackathon scaffold for Go2 high-level decision learning with PFN"
+description = "GoDream: a simulated Unitree Go2 learns reflexes from a few real tries, TabPFN imagination and a spiking network"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "numpy>=2.0,<3",

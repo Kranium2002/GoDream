@@ -1,0 +1,203 @@
+{
+ "what": "The trained students of the v6p95 sweep (one per variant that trained) and each variant's result.json, copied unchanged. The winner, f4_signed_diff_h128, is also results/runs/v6p95/student, frozen there. Variants f*_raw_h128 have no student: their training failed (see their result.json).",
+ "source": "D:/BerlinPrior-eval/results/runs/v6p95/sweep",
+ "copied_utc": "2026-11-22T15:07:25.422910+00:00",
+ "max_bytes": 99614720,
+ "files": [
+  {
+   "path": "f4_events_h128/student/network.json",
+   "bytes": 400,
+   "sha256": "eb304ec1fbae883e551aa3426d6039a889f861cb2aabff96aebf4ef2ccbe61ee"
+  },
+  {
+   "path": "f4_events_h128/student/network.npz",
+   "bytes": 451946,
+   "sha256": "ea39a2269ecb8147790164a21660e2969b3d2e23c124dbe7207f9ebf456b305a"
+  },
+  {
+   "path": "f4_events_h128/student/student.json",
+   "bytes": 2792,
+   "sha256": "a0c888954072057eedf60f7d51896f0c7ab5405513259f48123ec2e520b647c4"
+  },
+  {
+   "path": "f4_events_h128/result.json",
+   "bytes": 12352,
+   "sha256": "d0320fad3db73e09d1a3fb367bb259100b96a1b6a033429e9792e8d470668cf2"
+  },
+  {
+   "path": "f4_raw_h128/result.json",
+   "bytes": 5146,
+   "sha256": "0a2bfecd8f8e87ac25999229bc275ed1826d4717d176d8cff61cc1705ff4d93e"
+  },
+  {
+   "path": "f4_signed_diff_first_h128/student/network.json",
+   "bytes": 410,
+   "sha256": "9c092e78efbb8d877abc34f8825bbbddd92c2604146420a26631976d7ccd575c"
+  },
+  {
+   "path": "f4_signed_diff_first_h128/student/network.npz",
+   "bytes": 451946,
+   "sha256": "97c8b39714ff9897622c238cb3e7b08855b782f25b8eeb68af1d86db34bbd3ef"
+  },
+  {
+   "path": "f4_signed_diff_first_h128/student/student.json",
+   "bytes": 2823,
+   "sha256": "145fb9d8ebb56d6ace2af3a0aca059c685797383da5bf7701e4f25ac5b6a21c6"
+  },
+  {
+   "path": "f4_signed_diff_first_h128/result.json",
+   "bytes": 11851,
+   "sha256": "bb5c748e7426affcfe9a7af58976f90500bb33723e825d54f0a292cc6f2dd0c0"
+  },
+  {
+   "path": "f4_signed_diff_h128/student/network.json",
+   "bytes": 404,
+   "sha256": "123f19a518a78693e5c7952ec66a859e72ae602ac10e2360220a0ab5611a1d85"
+  },
+  {
+   "path": "f4_signed_diff_h128/student/network.npz",
+   "bytes": 451946,
+   "sha256": "bdedae38a3b65567b27adf42f58f89645c56423d23a3bb1442a2a9f7da12f659"
+  },
+  {
+   "path": "f4_signed_diff_h128/student/student.json",
+   "bytes": 2805,
+   "sha256": "98d0c2d35971fd6732be290646c937c1609377a24124dca2fe991b5a0909d6de"
+  },
+  {
+   "path": "f4_signed_diff_h128/result.json",
+   "bytes": 12423,
+   "sha256": "69c4470045307158ef9a23a42dbd0793ad6af55d3009751c2ffd743688f87abc"
+  },
+  {
+   "path": "f6_events_h128/student/network.json",
+   "bytes": 400,
+   "sha256": "354594ede3d1067acde6378cdde677b6c85b16de8b8057f44329e61d764aa0bc"
+  },
+  {
+   "path": "f6_events_h128/student/network.npz",
+   "bytes": 746858,
+   "sha256": "4ec6053e1d67583919b28f58d1e6aae9dcb5f65287498bc1a3c3206ed44e58a5"
+  },
+  {
+   "path": "f6_events_h128/student/student.json",
+   "bytes": 2792,
+   "sha256": "2698e211689605d2ed070e04bf01bc8320a2b5f74b3870bfaf578b9d10206137"
+  },
+  {
+   "path": "f6_events_h128/result.json",
+   "bytes": 11747,
+   "sha256": "7682b0e2dd0314e68916e07b4c394d796938b2fd070f6f1438e52250eed92d93"
+  },
+  {
+   "path": "f6_raw_h128/result.json",
+   "bytes": 6177,
+   "sha256": "55ccde2ca56568e486c535ad2ec89fc1640d68eb5ea70bf4858ed4aea9e8d5b1"
+  },
+  {
+   "path": "f6_signed_diff_first_h128/student/network.json",
+   "bytes": 410,
+   "sha256": "e9f4ca975759fe33da66ecb5f5ec912ea6910de8a17526c0d68d239010b4423e"
+  },
+  {
+   "path": "f6_signed_diff_first_h128/student/network.npz",
+   "bytes": 746858,
+   "sha256": "5e5f88487feba107e4dfa16535383f7ddb9b4786a784c552ccca0c49502fe398"
+  },
+  {
+   "path": "f6_signed_diff_first_h128/student/student.json",
+   "bytes": 2823,
+   "sha256": "ebf193dbefdb87fd624ac0d7f78da6838f908216fa590b8604559c4c77e661cc"
+  },
+  {
+   "path": "f6_signed_diff_first_h128/result.json",
+   "bytes": 11792,
+   "sha256": "8d65fc2cd2793740115ed31fac3701a0931f71f15940c5da35f8632f9cb38fdc"
+  },
+  {
+   "path": "f6_signed_diff_h128/student/network.json",
+   "bytes": 404,
+   "sha256": "6bcf635a5b78ab50b3f07b859b88ef7976e8aa749532b1552912880477ef53bd"
+  },
+  {
+   "path": "f6_signed_diff_h128/student/network.npz",
+   "bytes": 746858,
+   "sha256": "2572d07d4d81261bec018492d339e517d2c453390015ac7b12d234f8dd94edb7"
+  },
+  {
+   "path": "f6_signed_diff_h128/student/student.json",
+   "bytes": 2805,
+   "sha256": "bed3943d3952b1297d16028a198e417971c04044da100797ab45a44f4500b69e"
+  },
+  {
+   "path": "f6_signed_diff_h128/result.json",
+   "bytes": 11796,
+   "sha256": "0dc45b0bd5d0ff8b99a2537b73efb5542743d9719431921be6e33f207e97b699"
+  },
+  {
+   "path": "f8_events_h128/student/network.json",
+   "bytes": 401,
+   "sha256": "1c7e090f1ccc3f62607460b4c66d3f562af69da51031dab315aac946348f1a3d"
+  },
+  {
+   "path": "f8_events_h128/student/network.npz",
+   "bytes": 1041770,
+   "sha256": "7cada689ebefb0b94954fe28f3427f078de7ac3885aeeef094f43820526215d3"
+  },
+  {
+   "path": "f8_events_h128/student/student.json",
+   "bytes": 2792,
+   "sha256": "7d521f338a2859c2d83838aae8bc279e77f102dbf1dfa516f97b92c684078f0e"
+  },
+  {
+   "path": "f8_events_h128/result.json",
+   "bytes": 11539,
+   "sha256": "4f13dff5c47dbcd68bd032d609faf3a671597ff23f7f8ee9d35d187b02a49fed"
+  },
+  {
+   "path": "f8_raw_h128/result.json",
+   "bytes": 5146,
+   "sha256": "249cae8c5d79796d3ec3d7d2178d5abed6220fa4c4355a9d1dc2bc9139dcfe2e"
+  },
+  {
+   "path": "f8_signed_diff_first_h128/student/network.json",
+   "bytes": 411,
+   "sha256": "160418e89b3436a733dbd38cc488729cddcd16129d902dcc416a7bdbae9a5846"
+  },
+  {
+   "path": "f8_signed_diff_first_h128/student/network.npz",
+   "bytes": 1041770,
+   "sha256": "c4d4df03bb76abcf73927e55676b78428ec8a7481b81904670b2443bdff6d745"
+  },
+  {
+   "path": "f8_signed_diff_first_h128/student/student.json",
+   "bytes": 2823,
+   "sha256": "e1807624fd103b514e694992cf984bf4d9b79f6817a06dae24b85eb905aca763"
+  },
+  {
+   "path": "f8_signed_diff_first_h128/result.json",
+   "bytes": 12286,
+   "sha256": "03f28319f3708043dfa47755e6ea8d8e116394b70b6584c45f90b3ba7857e474"
+  },
+  {
+   "path": "f8_signed_diff_h128/student/network.json",
+   "bytes": 405,
+   "sha256": "6356c183b676948bb24e76bbee8ec3b16892521aef230295d4a53ccba8e3781c"
+  },
+  {
+   "path": "f8_signed_diff_h128/student/network.npz",
+   "bytes": 1041770,
+   "sha256": "eb33f9030db696824a942ed90fa46790b4117fd09335e14c6488492d8fd60c8a"
+  },
+  {
+   "path": "f8_signed_diff_h128/student/student.json",
+   "bytes": 2805,
+   "sha256": "fdcbf2e84e1263e91a7e3a8755e2a06bd83af2e6e29d1a6f3a65614633705f7e"
+  },
+  {
+   "path": "f8_signed_diff_h128/result.json",
+   "bytes": 11786,
+   "sha256": "0aaaf5aeb6c47cb50d95ded696fb48bab87859a11598a59031a3ba566fbc1a2f"
+  }
+ ]
+}

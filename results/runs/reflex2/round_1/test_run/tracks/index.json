@@ -1,0 +1,278 @@
+[
+ {
+  "file": "snn_s0.npz",
+  "method": "snn",
+  "scenario_id": 0,
+  "kind": "flat",
+  "mound_world": null,
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 0,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 11.34,
+   "end_s": 11.34,
+   "final_forward_m": 6.008055030894629,
+   "final_sideways_m": 0.889798953650939,
+   "offset_at_goal_line_m": 0.889798953650939,
+   "max_tilt_deg": 5.241661486045245,
+   "fall": 0,
+   "foot_slip_m": 2.9849126984536114,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 36
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ },
+ {
+  "file": "snn_s1.npz",
+  "method": "snn",
+  "scenario_id": 1,
+  "kind": "mound",
+  "mound_world": {
+   "mound_x_m": 2.8037999511329064,
+   "mound_y_m": -0.48871005816551516,
+   "mound_radius_m": 1.1768446985157786,
+   "mound_height_m": 0.22118235563402872,
+   "centre_xy_m": [
+    3.8016752021856477,
+    0.2168872411743042
+   ],
+   "sphere_radius_m": 3.241409276879746,
+   "sphere_centre_z_m": -3.020226921245717,
+   "rim_slope_deg": 21.288594195070523,
+   "rgba": [
+    0.45,
+    0.55,
+    0.35,
+    1.0
+   ]
+  },
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 0,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 13.08,
+   "end_s": 13.08,
+   "final_forward_m": 6.000217860987775,
+   "final_sideways_m": 1.0825497435605556,
+   "offset_at_goal_line_m": 1.0825497435605556,
+   "max_tilt_deg": 15.05001440045767,
+   "fall": 0,
+   "foot_slip_m": 5.391933048911834,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 41
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ },
+ {
+  "file": "snn_s2.npz",
+  "method": "snn",
+  "scenario_id": 2,
+  "kind": "mound",
+  "mound_world": {
+   "mound_x_m": 3.1632531106348947,
+   "mound_y_m": -0.1439669875241304,
+   "mound_radius_m": 1.572542081619243,
+   "mound_height_m": 0.1945650762654955,
+   "centre_xy_m": [
+    4.085922583584816,
+    0.6258588597481705
+   ],
+   "sphere_radius_m": 6.45219639504965,
+   "sphere_centre_z_m": -6.257631318784155,
+   "rim_slope_deg": 14.106319307837655,
+   "rgba": [
+    0.45,
+    0.55,
+    0.35,
+    1.0
+   ]
+  },
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 0,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 12.1,
+   "end_s": 12.1,
+   "final_forward_m": 6.004405002549228,
+   "final_sideways_m": 0.887187846807808,
+   "offset_at_goal_line_m": 0.887187846807808,
+   "max_tilt_deg": 9.630872736396553,
+   "fall": 0,
+   "foot_slip_m": 4.111788691320907,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 38
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ },
+ {
+  "file": "snn_s3.npz",
+  "method": "snn",
+  "scenario_id": 3,
+  "kind": "mound",
+  "mound_world": {
+   "mound_x_m": 2.2911387138657284,
+   "mound_y_m": -0.4716561508986036,
+   "mound_radius_m": 0.8099866516759917,
+   "mound_height_m": 0.2948110303630076,
+   "centre_xy_m": [
+    3.2957517935896723,
+    0.1323066016401171
+   ],
+   "sphere_radius_m": 1.2601155367255417,
+   "sphere_centre_z_m": -0.9653045063625341,
+   "rim_slope_deg": 39.99999987507585,
+   "rgba": [
+    0.45,
+    0.55,
+    0.35,
+    1.0
+   ]
+  },
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 0,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 12.9,
+   "end_s": 12.9,
+   "final_forward_m": 6.009477309718006,
+   "final_sideways_m": 1.2644418867274476,
+   "offset_at_goal_line_m": 1.2644418867274476,
+   "max_tilt_deg": 10.763596667359488,
+   "fall": 0,
+   "foot_slip_m": 5.15201945429686,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 41
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ },
+ {
+  "file": "snn_s4.npz",
+  "method": "snn",
+  "scenario_id": 4,
+  "kind": "mound",
+  "mound_world": {
+   "mound_x_m": 2.3985593609223566,
+   "mound_y_m": 0.2245803333477261,
+   "mound_radius_m": 0.8673336890198842,
+   "mound_height_m": 0.3021722130465725,
+   "centre_xy_m": [
+    3.2634830359410856,
+    0.8360417540160455
+   ],
+   "sphere_radius_m": 1.3958526595499496,
+   "sphere_centre_z_m": -1.0936804465033771,
+   "rim_slope_deg": 38.415867012647894,
+   "rgba": [
+    0.45,
+    0.55,
+    0.35,
+    1.0
+   ]
+  },
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 0,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 14.700000000000001,
+   "end_s": 14.700000000000001,
+   "final_forward_m": 6.000138098684214,
+   "final_sideways_m": 3.059787387579515,
+   "offset_at_goal_line_m": 3.059787387579515,
+   "max_tilt_deg": 7.920449747043077,
+   "fall": 0,
+   "foot_slip_m": 6.221403148020541,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 47
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ },
+ {
+  "file": "snn_s5.npz",
+  "method": "snn",
+  "scenario_id": 5,
+  "kind": "mound",
+  "mound_world": {
+   "mound_x_m": 3.1437480115794987,
+   "mound_y_m": 0.37857175261981213,
+   "mound_radius_m": 0.8444492188030077,
+   "mound_height_m": 0.3073543789936423,
+   "centre_xy_m": [
+    3.96355200413662,
+    1.1342412208956558
+   ],
+   "sphere_radius_m": 1.3137297735398168,
+   "sphere_centre_z_m": -1.0063753945461744,
+   "rim_slope_deg": 39.9999998801741,
+   "rgba": [
+    0.45,
+    0.55,
+    0.35,
+    1.0
+   ]
+  },
+  "start": {
+   "base_pos_m": [
+    0.9565888821041442,
+    0.1419504797676363,
+    0.31966626362341
+   ],
+   "yaw_rad": 0.19890198406836604
+  },
+  "outcome": {
+   "end_reason": "goal",
+   "reached": 1,
+   "crossed_goal_line": 1,
+   "time_to_goal_s": 15.18,
+   "end_s": 15.18,
+   "final_forward_m": 6.011209408354271,
+   "final_sideways_m": -0.2055511619791095,
+   "offset_at_goal_line_m": 0.2055511619791095,
+   "max_tilt_deg": 17.259866509111752,
+   "fall": 0,
+   "foot_slip_m": 7.216041002421108,
+   "foot_slip_note": "over the whole stepped episode",
+   "n_decisions": 48
+  },
+  "qpos_layout": "base_pos_m (3), base_quat_wxyz (4), joint_pos_rad (12, FL FR RL RR x hip thigh calf): the world's qpos, one row per control period from t_s 0"
+ }
+]
