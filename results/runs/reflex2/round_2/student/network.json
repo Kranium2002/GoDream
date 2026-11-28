@@ -1,0 +1,1 @@
+{"action_names":["yaw+0.00_vx0.60","yaw+0.00_vx0.40","yaw+0.70_vx0.60","yaw+0.70_vx0.40","yaw-0.70_vx0.60","yaw-0.70_vx0.40"],"format":"learned-judgment/spiking-network/v1","heads":{"action":[0,6]},"input":{"encoding":"(x - 0.5) * sqrt(12)","features":81},"layer_sizes":[81,64,6],"network_sha256":"e9aa2ee10e23fe157cf406ae6786e1ecbe1f43ce90ad7321f36ddcbb91665515","skill":"reflex"}

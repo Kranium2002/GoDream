@@ -1,0 +1,951 @@
+{
+ "skill": "reflex",
+ "split": "context",
+ "action_names": [
+  "yaw+0.00_vx0.60",
+  "yaw+0.00_vx0.40",
+  "yaw+0.70_vx0.60",
+  "yaw+0.70_vx0.40",
+  "yaw-0.70_vx0.60",
+  "yaw-0.70_vx0.40"
+ ],
+ "action_feature_names": [
+  "vel_x",
+  "yaw_rate"
+ ],
+ "action_features": [
+  [
+   0.6,
+   0.0
+  ],
+  [
+   0.4,
+   0.0
+  ],
+  [
+   0.6,
+   0.7
+  ],
+  [
+   0.4,
+   0.7
+  ],
+  [
+   0.6,
+   -0.7
+  ],
+  [
+   0.4,
+   -0.7
+  ]
+ ],
+ "outcome_names": [
+  "progress_m",
+  "offset_m",
+  "tilt_deg",
+  "fall"
+ ],
+ "outcome_kinds": [
+  "regression",
+  "regression",
+  "regression",
+  "binary"
+ ],
+ "outcome_bounds": [
+  [
+   -3.0,
+   4.0
+  ],
+  [
+   0.0,
+   12.0
+  ],
+  [
+   0.0,
+   90.0
+  ],
+  [
+   0.0,
+   1.0
+  ]
+ ],
+ "feature_names": [
+  "s0_pitch_deg",
+  "s0_roll_deg",
+  "s0_roll_rate_rad_s",
+  "s0_pitch_rate_rad_s",
+  "s0_yaw_rate_rad_s",
+  "s0_heading_deg",
+  "s0_cmd_vel_x",
+  "s0_cmd_vel_y",
+  "s0_cmd_yaw_rate",
+  "s1_pitch_deg",
+  "s1_roll_deg",
+  "s1_roll_rate_rad_s",
+  "s1_pitch_rate_rad_s",
+  "s1_yaw_rate_rad_s",
+  "s1_heading_deg",
+  "s1_cmd_vel_x",
+  "s1_cmd_vel_y",
+  "s1_cmd_yaw_rate",
+  "s2_pitch_deg",
+  "s2_roll_deg",
+  "s2_roll_rate_rad_s",
+  "s2_pitch_rate_rad_s",
+  "s2_yaw_rate_rad_s",
+  "s2_heading_deg",
+  "s2_cmd_vel_x",
+  "s2_cmd_vel_y",
+  "s2_cmd_yaw_rate",
+  "s3_pitch_deg",
+  "s3_roll_deg",
+  "s3_roll_rate_rad_s",
+  "s3_pitch_rate_rad_s",
+  "s3_yaw_rate_rad_s",
+  "s3_heading_deg",
+  "s3_cmd_vel_x",
+  "s3_cmd_vel_y",
+  "s3_cmd_yaw_rate",
+  "s4_pitch_deg",
+  "s4_roll_deg",
+  "s4_roll_rate_rad_s",
+  "s4_pitch_rate_rad_s",
+  "s4_yaw_rate_rad_s",
+  "s4_heading_deg",
+  "s4_cmd_vel_x",
+  "s4_cmd_vel_y",
+  "s4_cmd_yaw_rate",
+  "s5_pitch_deg",
+  "s5_roll_deg",
+  "s5_roll_rate_rad_s",
+  "s5_pitch_rate_rad_s",
+  "s5_yaw_rate_rad_s",
+  "s5_heading_deg",
+  "s5_cmd_vel_x",
+  "s5_cmd_vel_y",
+  "s5_cmd_yaw_rate",
+  "s6_pitch_deg",
+  "s6_roll_deg",
+  "s6_roll_rate_rad_s",
+  "s6_pitch_rate_rad_s",
+  "s6_yaw_rate_rad_s",
+  "s6_heading_deg",
+  "s6_cmd_vel_x",
+  "s6_cmd_vel_y",
+  "s6_cmd_yaw_rate",
+  "s7_pitch_deg",
+  "s7_roll_deg",
+  "s7_roll_rate_rad_s",
+  "s7_pitch_rate_rad_s",
+  "s7_yaw_rate_rad_s",
+  "s7_heading_deg",
+  "s7_cmd_vel_x",
+  "s7_cmd_vel_y",
+  "s7_cmd_yaw_rate",
+  "s8_pitch_deg",
+  "s8_roll_deg",
+  "s8_roll_rate_rad_s",
+  "s8_pitch_rate_rad_s",
+  "s8_yaw_rate_rad_s",
+  "s8_heading_deg",
+  "s8_cmd_vel_x",
+  "s8_cmd_vel_y",
+  "s8_cmd_yaw_rate"
+ ],
+ "frames": null,
+ "window": {
+  "groups": [
+   "tilt",
+   "turn_rates",
+   "heading",
+   "last_command"
+  ],
+  "channels": [
+   [
+    "pitch_deg",
+    -30.0,
+    30.0
+   ],
+   [
+    "roll_deg",
+    -30.0,
+    30.0
+   ],
+   [
+    "roll_rate_rad_s",
+    -4.0,
+    4.0
+   ],
+   [
+    "pitch_rate_rad_s",
+    -4.0,
+    4.0
+   ],
+   [
+    "yaw_rate_rad_s",
+    -2.0,
+    2.0
+   ],
+   [
+    "heading_deg",
+    -90.0,
+    90.0
+   ],
+   [
+    "cmd_vel_x",
+    -1.0,
+    1.0
+   ],
+   [
+    "cmd_vel_y",
+    -1.0,
+    1.0
+   ],
+   [
+    "cmd_yaw_rate",
+    -1.0,
+    1.0
+   ]
+  ],
+  "samples": 9,
+  "sample_every_s": 0.1,
+  "sample_times_s": [
+   -0.8,
+   -0.7000000000000001,
+   -0.6,
+   -0.5,
+   -0.4,
+   -0.3,
+   -0.2,
+   -0.1,
+   0.0
+  ],
+  "width": 81,
+  "layout": "sample-major, oldest sample first; each channel (value - low) / (high - low) clipped to [0, 1]"
+ },
+ "state_names": [
+  "forward_m",
+  "sideways_m",
+  "heading_error_rad",
+  "tilt_deg"
+ ],
+ "state_note": "scorer truth at the decision (physics guess and evaluation only), never a policy input",
+ "lesson": {
+  "title": "Feel the slope: over gentle hills, around steep ones, back to the line",
+  "senses": [
+   "tilt",
+   "turn_rates",
+   "heading",
+   "last_command"
+  ],
+  "sense": {
+   "history_s": 0.8,
+   "sample_every_s": 0.1
+  },
+  "decide_every_s": 0.3,
+  "horizon_s": 1.5,
+  "time_limit_s": 22.0,
+  "start": "trotting",
+  "nominal_speed_m_s": 0.6,
+  "steer": {
+   "yaw_rate": [
+    -0.7,
+    0.0,
+    0.7
+   ],
+   "vel_x": [
+    0.4,
+    0.6
+   ]
+  },
+  "goal": {
+   "forward_m": 6.0,
+   "tolerance_m": 0.6,
+   "weights": {
+    "progress": 10.0,
+    "offset": 4.0,
+    "tilt": 0.6,
+    "fall": 60.0,
+    "spread": 2.0
+   }
+  },
+  "practice_world": {
+   "flat_share": 0.2,
+   "radius_m": {
+    "min": 0.8,
+    "max": 1.6
+   },
+   "height_m": {
+    "min": 0.12,
+    "max": 0.42
+   },
+   "centre_ahead_m": {
+    "min": 2.2,
+    "max": 3.4
+   },
+   "centre_side_m": {
+    "min": -0.5,
+    "max": 0.5
+   }
+  }
+ },
+ "n_situations": 12,
+ "seeds": {
+  "runtime_seed": 20261121,
+  "split": "context",
+  "split_code": 1,
+  "scenarios": "np.random.default_rng(np.random.SeedSequence([runtime_seed, split_code])), rng.random(6) per scenario",
+  "attempt_seed": "scenario_id",
+  "world_seed": 0,
+  "world_preset": "default",
+  "attempt_choice": "np.random.default_rng(np.random.SeedSequence([runtime_seed, split_code, scenario_id, decision_index])).random(2): u[0] < exploration_fraction -> candidate min(floor(u[1] * C), C - 1), else the student policy's pick",
+  "scenario_ids": "context split scenarios 36 .. 47; scenario_index = scenario_id - 36"
+ },
+ "world_seed": 0,
+ "world_preset": "default",
+ "config_digest": "17b175d60261b9b392c28d7f5b7282eeb46448af251af784243f93a535afeaf3",
+ "where": "simulation (MuJoCo Go2World, frozen walking policy) on this computer's CPU",
+ "collection": "attempts",
+ "policy": "student",
+ "student": {
+  "path": "D:/BerlinPrior/results/runs/reflex2/round_2/student",
+  "network_sha256": "e9aa2ee10e23fe157cf406ae6786e1ecbe1f43ce90ad7321f36ddcbb91665515"
+ },
+ "first_scenario": 36,
+ "n_attempts": 12,
+ "n_scenarios": 12,
+ "exploration_fraction": 0.3,
+ "exploration_key": "observed.reflex.student_explore_fraction",
+ "wall_s": 22.642911300004926,
+ "kind_counts": {
+  "mound": 10,
+  "flat": 2
+ },
+ "scenarios": [
+  {
+   "scenario_id": 36,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.92178683232892,
+    "mound_y_m": 0.3749532037122346,
+    "mound_radius_m": 0.9361467203918465,
+    "mound_height_m": 0.2157009171387314
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.92178683232892,
+    "mound_y_m": 0.3749532037122346,
+    "mound_radius_m": 0.9361467203918465,
+    "mound_height_m": 0.2157009171387314
+   }
+  },
+  {
+   "scenario_id": 37,
+   "kind": "flat",
+   "mound": null,
+   "situation": {
+    "dog_forward_speed_m_s": 0.6
+   }
+  },
+  {
+   "scenario_id": 38,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.968647886770651,
+    "mound_y_m": -0.46542709580625896,
+    "mound_radius_m": 1.3606661173878885,
+    "mound_height_m": 0.15433128259187362
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.968647886770651,
+    "mound_y_m": -0.46542709580625896,
+    "mound_radius_m": 1.3606661173878885,
+    "mound_height_m": 0.15433128259187362
+   }
+  },
+  {
+   "scenario_id": 39,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.565606640521554,
+    "mound_y_m": 0.36691191458505557,
+    "mound_radius_m": 1.4575087628681245,
+    "mound_height_m": 0.2645721084051444
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.565606640521554,
+    "mound_y_m": 0.36691191458505557,
+    "mound_radius_m": 1.4575087628681245,
+    "mound_height_m": 0.2645721084051444
+   }
+  },
+  {
+   "scenario_id": 40,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.4335443921008117,
+    "mound_y_m": 0.4821362620702312,
+    "mound_radius_m": 1.1232951949166146,
+    "mound_height_m": 0.3669936863599471
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.4335443921008117,
+    "mound_y_m": 0.4821362620702312,
+    "mound_radius_m": 1.1232951949166146,
+    "mound_height_m": 0.3669936863599471
+   }
+  },
+  {
+   "scenario_id": 41,
+   "kind": "flat",
+   "mound": null,
+   "situation": {
+    "dog_forward_speed_m_s": 0.6
+   }
+  },
+  {
+   "scenario_id": 42,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.736817013262866,
+    "mound_y_m": -0.2195538003668831,
+    "mound_radius_m": 1.3038799989184522,
+    "mound_height_m": 0.390869612730658
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.736817013262866,
+    "mound_y_m": -0.2195538003668831,
+    "mound_radius_m": 1.3038799989184522,
+    "mound_height_m": 0.390869612730658
+   }
+  },
+  {
+   "scenario_id": 43,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3364962676118606,
+    "mound_y_m": 0.23333459369209286,
+    "mound_radius_m": 1.2194732858401802,
+    "mound_height_m": 0.30014489312646875
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.3364962676118606,
+    "mound_y_m": 0.23333459369209286,
+    "mound_radius_m": 1.2194732858401802,
+    "mound_height_m": 0.30014489312646875
+   }
+  },
+  {
+   "scenario_id": 44,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.8473487284707595,
+    "mound_y_m": 0.17610253268831233,
+    "mound_radius_m": 1.2701463370866524,
+    "mound_height_m": 0.1616231805416034
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.8473487284707595,
+    "mound_y_m": 0.17610253268831233,
+    "mound_radius_m": 1.2701463370866524,
+    "mound_height_m": 0.1616231805416034
+   }
+  },
+  {
+   "scenario_id": 45,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.385211003119309,
+    "mound_y_m": -0.3317332607464637,
+    "mound_radius_m": 1.0465185356819084,
+    "mound_height_m": 0.3333876825663722
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 3.385211003119309,
+    "mound_y_m": -0.3317332607464637,
+    "mound_radius_m": 1.0465185356819084,
+    "mound_height_m": 0.3333876825663722
+   }
+  },
+  {
+   "scenario_id": 46,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.252127652452828,
+    "mound_y_m": 0.19477785527782399,
+    "mound_radius_m": 1.2920854193006095,
+    "mound_height_m": 0.1837447855590441
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 3.252127652452828,
+    "mound_y_m": 0.19477785527782399,
+    "mound_radius_m": 1.2920854193006095,
+    "mound_height_m": 0.1837447855590441
+   }
+  },
+  {
+   "scenario_id": 47,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3097705876678987,
+    "mound_y_m": 0.016957544769421573,
+    "mound_radius_m": 0.8401426436352204,
+    "mound_height_m": 0.24391375512127528
+   },
+   "situation": {
+    "dog_forward_speed_m_s": 0.6,
+    "mound_x_m": 2.3097705876678987,
+    "mound_y_m": 0.016957544769421573,
+    "mound_radius_m": 0.8401426436352204,
+    "mound_height_m": 0.24391375512127528
+   }
+  }
+ ],
+ "episodes": [
+  {
+   "scenario_id": 36,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.92178683232892,
+    "mound_y_m": 0.3749532037122346,
+    "mound_radius_m": 0.9361467203918465,
+    "mound_height_m": 0.2157009171387314
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.66,
+    "end_s": 12.66,
+    "final_forward_m": 6.0092310654079375,
+    "final_sideways_m": -0.81709800774675,
+    "offset_at_goal_line_m": 0.81709800774675,
+    "max_tilt_deg": 13.890181051887378,
+    "fall": 0,
+    "foot_slip_m": 5.034907154040667,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 40
+   },
+   "wall_s": 8.995133200020064,
+   "decisions": 40,
+   "explored": 14,
+   "action_counts": {
+    "0": 10,
+    "1": 2,
+    "2": 11,
+    "3": 2,
+    "4": 11,
+    "5": 4
+   }
+  },
+  {
+   "scenario_id": 37,
+   "kind": "flat",
+   "mound": null,
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.18,
+    "end_s": 12.18,
+    "final_forward_m": 6.004239524324,
+    "final_sideways_m": 0.14490655794687646,
+    "offset_at_goal_line_m": 0.14490655794687646,
+    "max_tilt_deg": 5.012545616412304,
+    "fall": 0,
+    "foot_slip_m": 3.756618583117321,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 38
+   },
+   "wall_s": 8.3717667000019,
+   "decisions": 38,
+   "explored": 14,
+   "action_counts": {
+    "0": 13,
+    "1": 2,
+    "2": 6,
+    "3": 4,
+    "4": 10,
+    "5": 3
+   }
+  },
+  {
+   "scenario_id": 38,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.968647886770651,
+    "mound_y_m": -0.46542709580625896,
+    "mound_radius_m": 1.3606661173878885,
+    "mound_height_m": 0.15433128259187362
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.24,
+    "end_s": 12.24,
+    "final_forward_m": 6.002575475588419,
+    "final_sideways_m": -0.2996607492541492,
+    "offset_at_goal_line_m": 0.2996607492541492,
+    "max_tilt_deg": 8.625368388017979,
+    "fall": 0,
+    "foot_slip_m": 3.9949712275799314,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 39
+   },
+   "wall_s": 8.93664900001022,
+   "decisions": 39,
+   "explored": 10,
+   "action_counts": {
+    "0": 13,
+    "1": 3,
+    "2": 9,
+    "3": 3,
+    "4": 8,
+    "5": 3
+   }
+  },
+  {
+   "scenario_id": 39,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.565606640521554,
+    "mound_y_m": 0.36691191458505557,
+    "mound_radius_m": 1.4575087628681245,
+    "mound_height_m": 0.2645721084051444
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 20.82,
+    "end_s": 20.82,
+    "final_forward_m": 6.008858310582549,
+    "final_sideways_m": 0.005706015939461961,
+    "offset_at_goal_line_m": 0.005706015939461961,
+    "max_tilt_deg": 15.069551728522821,
+    "fall": 0,
+    "foot_slip_m": 13.323770540250631,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 67
+   },
+   "wall_s": 12.347068300005049,
+   "decisions": 67,
+   "explored": 19,
+   "action_counts": {
+    "0": 9,
+    "1": 12,
+    "2": 16,
+    "3": 6,
+    "4": 13,
+    "5": 11
+   }
+  },
+  {
+   "scenario_id": 40,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.4335443921008117,
+    "mound_y_m": 0.4821362620702312,
+    "mound_radius_m": 1.1232951949166146,
+    "mound_height_m": 0.3669936863599471
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 14.82,
+    "end_s": 14.82,
+    "final_forward_m": 6.007224247577966,
+    "final_sideways_m": -1.1333459238620456,
+    "offset_at_goal_line_m": 1.1333459238620456,
+    "max_tilt_deg": 17.996136694218375,
+    "fall": 0,
+    "foot_slip_m": 6.727157257527159,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 47
+   },
+   "wall_s": 9.087761300004786,
+   "decisions": 47,
+   "explored": 18,
+   "action_counts": {
+    "0": 15,
+    "1": 2,
+    "2": 12,
+    "3": 4,
+    "4": 5,
+    "5": 9
+   }
+  },
+  {
+   "scenario_id": 41,
+   "kind": "flat",
+   "mound": null,
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 11.68,
+    "end_s": 11.68,
+    "final_forward_m": 6.006442593696959,
+    "final_sideways_m": -0.6691192800644653,
+    "offset_at_goal_line_m": 0.6691192800644653,
+    "max_tilt_deg": 5.774839787046883,
+    "fall": 0,
+    "foot_slip_m": 3.4575681973372556,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 37
+   },
+   "wall_s": 7.265637700009393,
+   "decisions": 37,
+   "explored": 11,
+   "action_counts": {
+    "0": 12,
+    "1": 4,
+    "2": 8,
+    "3": 2,
+    "4": 10,
+    "5": 1
+   }
+  },
+  {
+   "scenario_id": 42,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.736817013262866,
+    "mound_y_m": -0.2195538003668831,
+    "mound_radius_m": 1.3038799989184522,
+    "mound_height_m": 0.390869612730658
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 16.2,
+    "end_s": 16.2,
+    "final_forward_m": 6.001702628627019,
+    "final_sideways_m": -2.0818735963549733,
+    "offset_at_goal_line_m": 2.0818735963549733,
+    "max_tilt_deg": 19.168871308176872,
+    "fall": 0,
+    "foot_slip_m": 8.50916332487842,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 52
+   },
+   "wall_s": 10.93643620001967,
+   "decisions": 52,
+   "explored": 16,
+   "action_counts": {
+    "0": 11,
+    "1": 1,
+    "2": 17,
+    "3": 5,
+    "4": 13,
+    "5": 5
+   }
+  },
+  {
+   "scenario_id": 43,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3364962676118606,
+    "mound_y_m": 0.23333459369209286,
+    "mound_radius_m": 1.2194732858401802,
+    "mound_height_m": 0.30014489312646875
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 15.280000000000001,
+    "end_s": 15.280000000000001,
+    "final_forward_m": 6.012222102558813,
+    "final_sideways_m": -0.5346283058730695,
+    "offset_at_goal_line_m": 0.5346283058730695,
+    "max_tilt_deg": 16.384379002046185,
+    "fall": 0,
+    "foot_slip_m": 8.837902861897069,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 49
+   },
+   "wall_s": 7.972715300013078,
+   "decisions": 49,
+   "explored": 12,
+   "action_counts": {
+    "0": 7,
+    "1": 3,
+    "2": 16,
+    "3": 4,
+    "4": 12,
+    "5": 7
+   }
+  },
+  {
+   "scenario_id": 44,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.8473487284707595,
+    "mound_y_m": 0.17610253268831233,
+    "mound_radius_m": 1.2701463370866524,
+    "mound_height_m": 0.1616231805416034
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 0,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 13.32,
+    "end_s": 13.32,
+    "final_forward_m": 6.003757054851153,
+    "final_sideways_m": -0.910349477250783,
+    "offset_at_goal_line_m": 0.910349477250783,
+    "max_tilt_deg": 9.313334477830372,
+    "fall": 0,
+    "foot_slip_m": 4.552736880998467,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 42
+   },
+   "wall_s": 7.540707000007387,
+   "decisions": 42,
+   "explored": 15,
+   "action_counts": {
+    "0": 11,
+    "2": 12,
+    "3": 3,
+    "4": 8,
+    "5": 8
+   }
+  },
+  {
+   "scenario_id": 45,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.385211003119309,
+    "mound_y_m": -0.3317332607464637,
+    "mound_radius_m": 1.0465185356819084,
+    "mound_height_m": 0.3333876825663722
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 16.2,
+    "end_s": 16.2,
+    "final_forward_m": 6.003672364786627,
+    "final_sideways_m": 0.2265898397900481,
+    "offset_at_goal_line_m": 0.2265898397900481,
+    "max_tilt_deg": 13.535703426729084,
+    "fall": 0,
+    "foot_slip_m": 8.158071263743146,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 52
+   },
+   "wall_s": 8.670476800005417,
+   "decisions": 52,
+   "explored": 15,
+   "action_counts": {
+    "0": 21,
+    "2": 7,
+    "3": 5,
+    "4": 8,
+    "5": 11
+   }
+  },
+  {
+   "scenario_id": 46,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 3.252127652452828,
+    "mound_y_m": 0.19477785527782399,
+    "mound_radius_m": 1.2920854193006095,
+    "mound_height_m": 0.1837447855590441
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 12.620000000000001,
+    "end_s": 12.620000000000001,
+    "final_forward_m": 6.007043664349259,
+    "final_sideways_m": -0.19695450066763143,
+    "offset_at_goal_line_m": 0.19695450066763143,
+    "max_tilt_deg": 11.144488690428943,
+    "fall": 0,
+    "foot_slip_m": 5.03003550976077,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 40
+   },
+   "wall_s": 7.095256100001279,
+   "decisions": 40,
+   "explored": 10,
+   "action_counts": {
+    "0": 12,
+    "1": 1,
+    "2": 11,
+    "3": 1,
+    "4": 10,
+    "5": 5
+   }
+  },
+  {
+   "scenario_id": 47,
+   "kind": "mound",
+   "mound": {
+    "mound_x_m": 2.3097705876678987,
+    "mound_y_m": 0.016957544769421573,
+    "mound_radius_m": 0.8401426436352204,
+    "mound_height_m": 0.24391375512127528
+   },
+   "policy": "attempt_student",
+   "outcome": {
+    "end_reason": "goal",
+    "reached": 1,
+    "crossed_goal_line": 1,
+    "time_to_goal_s": 11.94,
+    "end_s": 11.94,
+    "final_forward_m": 6.002241818474467,
+    "final_sideways_m": 0.5923596031136107,
+    "offset_at_goal_line_m": 0.5923596031136107,
+    "max_tilt_deg": 13.776298303522854,
+    "fall": 0,
+    "foot_slip_m": 5.428399469367507,
+    "foot_slip_note": "over the whole stepped episode, scoring tail included",
+    "n_decisions": 38
+   },
+   "wall_s": 5.913792299979832,
+   "decisions": 38,
+   "explored": 9,
+   "action_counts": {
+    "0": 11,
+    "2": 8,
+    "3": 4,
+    "4": 11,
+    "5": 4
+   }
+  }
+ ],
+ "attempt_sources": {
+  "rule": 0,
+  "explore": 163,
+  "student": 378
+ },
+ "measured_note": "each row's outcomes over the next horizon_s of the closed loop (later decisions inside the horizon act too); clipped to outcome_bounds; horizon_s per row in rows.npz"
+}

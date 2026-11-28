@@ -1,8 +1,8 @@
 {
- "what": "Small metadata files of run v5, whose dream and teacher scores trained the v6p95 student (student.json provenance.dream). Copied unchanged; the .npz arrays were not copied.",
+ "what": "Files of run v5, whose dream and teacher scores trained the v6p95 student (student.json provenance.dream). Copied unchanged. The arrays (context rows, dream, teacher scores, dev trace) were added later so the dodge student can be retrained and recalibrated without TabPFN.",
  "source": "D:/BerlinPrior-eval/results/runs/v5",
  "copied_utc": "2026-11-22T06:51:41.510238+00:00",
- "max_bytes": 3145728,
+ "max_bytes": 99614720,
  "files": [
   {
    "path": "result.json",
@@ -48,6 +48,37 @@
    "path": "trace.log",
    "bytes": 316,
    "sha256": "8cd066cc03f2ba841d3d82790aea1eacaccf90fc34a9064929c191080e45ad89"
+  },
+  {
+   "path": "context/rows.npz",
+   "bytes": 339361,
+   "sha256": "97f30ace809b23ae5eb64d132b01c39d56a61ee1a6a51d178bff444d86c13cce"
+  },
+  {
+   "path": "dream/dream.npz",
+   "bytes": 59697768,
+   "sha256": "872b476c613aab0c4614c7d7be9f5a28fcdb3f53fcaccaf637080f9100d3f704"
+  },
+  {
+   "path": "dream/stand.npz",
+   "bytes": 59732,
+   "sha256": "78fedf81c9ae628ac160f3d1b3a34893c559a3b5e71e3dab913c7f027140b405"
+  },
+  {
+   "path": "scores.npz",
+   "bytes": 3122840,
+   "sha256": "c597ff5cd742e23a97c38fe42c01dcd2592882738ee9d214cd7037e860636786"
+  },
+  {
+   "path": "trace_dev.npz",
+   "bytes": 10153215,
+   "sha256": "26be6564d0c1b1ff3850b3f43140e6b31c9ed6ae2f89811e93f1695a623f116f"
+  },
+  {
+   "path": "trace_dev.json",
+   "bytes": 78518,
+   "sha256": "51d2158858305c2fca041c19ba21720996d94b18e2b3c98ea843afb9ad649c2e"
   }
- ]
+ ],
+ "arrays_copied_utc": "2026-11-22T15:07:25.422910+00:00"
 }
